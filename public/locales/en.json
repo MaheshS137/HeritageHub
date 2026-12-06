@@ -1,8 +1,11 @@
 {
   "nav": {
     "home": "Home",
-    "explore": "Explore Karnataka",
-    "culture": "Cultural Heritage",
+    "explore": "Explore Map",
+    "districtExplorer": "District Tree",
+    "culture": "Heritage",
+    "community": "Community",
+    "tripPlanner": "Trip Planner",
     "about": "About",
     "search": "Search",
     "signIn": "Sign In",

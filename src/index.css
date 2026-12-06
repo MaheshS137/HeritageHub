@@ -315,6 +315,221 @@
   color: #941D2A;
 }
 
+/* Living Karnataka Heritage Tree — Multi-Depth Continuously Falling Karnataka Flags */
+.hh-flag-layer {
+  container-type: size;
+  pointer-events: none;
+}
+
+@keyframes hhFlagFallA {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10%, 0) rotate(-14deg);
+    transform: translate3d(0, -10cqh, 0) rotate(-14deg);
+  }
+  8% {
+    opacity: var(--hh-flag-opacity, 0.94);
+  }
+  28% {
+    transform: translate3d(34px, 160px, 0) rotate(16deg);
+    transform: translate3d(34px, 24cqh, 0) rotate(16deg);
+  }
+  56% {
+    transform: translate3d(-24px, 360px, 0) rotate(-18deg);
+    transform: translate3d(-24px, 56cqh, 0) rotate(-18deg);
+  }
+  85% {
+    opacity: var(--hh-flag-opacity, 0.9);
+    transform: translate3d(22px, 560px, 0) rotate(14deg);
+    transform: translate3d(22px, 88cqh, 0) rotate(14deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-8px, 680px, 0) rotate(24deg);
+    transform: translate3d(-8px, 108cqh, 0) rotate(24deg);
+  }
+}
+
+@keyframes hhFlagFallB {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -12%, 0) rotate(15deg);
+    transform: translate3d(0, -12cqh, 0) rotate(15deg);
+  }
+  9% {
+    opacity: var(--hh-flag-opacity, 0.92);
+  }
+  32% {
+    transform: translate3d(-36px, 185px, 0) rotate(-20deg);
+    transform: translate3d(-36px, 28cqh, 0) rotate(-20deg);
+  }
+  64% {
+    transform: translate3d(26px, 415px, 0) rotate(18deg);
+    transform: translate3d(26px, 64cqh, 0) rotate(18deg);
+  }
+  86% {
+    opacity: var(--hh-flag-opacity, 0.88);
+    transform: translate3d(-18px, 580px, 0) rotate(-14deg);
+    transform: translate3d(-18px, 90cqh, 0) rotate(-14deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(10px, 700px, 0) rotate(-22deg);
+    transform: translate3d(10px, 110cqh, 0) rotate(-22deg);
+  }
+}
+
+@keyframes hhFlagFallC {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -8%, 0) rotate(-10deg);
+    transform: translate3d(0, -8cqh, 0) rotate(-10deg);
+  }
+  10% {
+    opacity: var(--hh-flag-opacity, 0.92);
+  }
+  36% {
+    transform: translate3d(42px, 220px, 0) rotate(22deg);
+    transform: translate3d(42px, 34cqh, 0) rotate(22deg);
+  }
+  68% {
+    transform: translate3d(-30px, 450px, 0) rotate(-16deg);
+    transform: translate3d(-30px, 70cqh, 0) rotate(-16deg);
+  }
+  88% {
+    opacity: var(--hh-flag-opacity, 0.86);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(18px, 680px, 0) rotate(18deg);
+    transform: translate3d(18px, 108cqh, 0) rotate(18deg);
+  }
+}
+
+@keyframes hhFlagFallD {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10%, 0) rotate(8deg);
+    transform: translate3d(0, -10cqh, 0) rotate(8deg);
+  }
+  10% {
+    opacity: var(--hh-flag-opacity, 0.92);
+  }
+  40% {
+    transform: translate3d(-28px, 250px, 0) rotate(-18deg);
+    transform: translate3d(-28px, 38cqh, 0) rotate(-18deg);
+  }
+  72% {
+    transform: translate3d(30px, 480px, 0) rotate(20deg);
+    transform: translate3d(30px, 74cqh, 0) rotate(20deg);
+  }
+  88% {
+    opacity: var(--hh-flag-opacity, 0.86);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-20px, 680px, 0) rotate(-12deg);
+    transform: translate3d(-20px, 108cqh, 0) rotate(-12deg);
+  }
+}
+
+@keyframes hhFlagFlutter {
+  0%, 100% {
+    transform: rotate(-4deg) scaleX(1);
+  }
+  35% {
+    transform: rotate(6deg) scaleX(0.84);
+  }
+  68% {
+    transform: rotate(-5deg) scaleX(0.94);
+  }
+}
+
+.hh-falling-flag {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+
+.hh-flag-flutter {
+  display: block;
+  transform-origin: center center;
+  animation: hhFlagFlutter 3.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hh-flag-layer-bg {
+  --hh-flag-opacity: 0.78;
+  filter: drop-shadow(0 1px 2px rgba(32, 28, 27, 0.16));
+}
+
+.hh-flag-layer-mid {
+  --hh-flag-opacity: 0.94;
+  filter: drop-shadow(0 2px 4px rgba(32, 28, 27, 0.24));
+}
+
+.hh-flag-layer-fg {
+  --hh-flag-opacity: 1;
+  filter: drop-shadow(0 4px 7px rgba(32, 28, 27, 0.30));
+}
+
+.hh-flag-drift-a {
+  animation-name: hhFlagFallA;
+  animation-duration: 11.5s;
+}
+
+.hh-flag-drift-b {
+  animation-name: hhFlagFallB;
+  animation-duration: 12.6s;
+}
+
+.hh-flag-drift-c {
+  animation-name: hhFlagFallC;
+  animation-duration: 10.8s;
+}
+
+.hh-flag-drift-d {
+  animation-name: hhFlagFallD;
+  animation-duration: 13.2s;
+}
+
+.hh-flags-paused .hh-falling-flag,
+.hh-flags-paused .hh-flag-flutter {
+  animation-play-state: paused !important;
+}
+
+/* Trip Planner Printable Itinerary Sheet */
+@media print {
+  header,
+  nav,
+  footer,
+  .hh-no-print {
+    display: none !important;
+  }
+
+  body,
+  html {
+    background: #FFFFFF !important;
+    color: #201C1B !important;
+  }
+
+  .hh-print-only {
+    display: block !important;
+  }
+
+  .hh-print-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -323,7 +538,16 @@
     opacity: 1;
     transform: none;
   }
-  *, *::before, *::after {
+  /* Keep falling Karnataka flags gracefully drifting at a calm, slower pace */
+  .hh-falling-flag {
+    animation-duration: 24s !important;
+  }
+  .hh-flag-flutter {
+    animation-duration: 6.5s !important;
+  }
+  *:not(.hh-falling-flag):not(.hh-flag-flutter),
+  *:not(.hh-falling-flag):not(.hh-flag-flutter)::before,
+  *:not(.hh-falling-flag):not(.hh-flag-flutter)::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }

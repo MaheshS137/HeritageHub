@@ -25,6 +25,13 @@ import { UserDashboardPage } from './pages/UserDashboardPage';
 import { JournalistDashboardPage } from './pages/JournalistDashboardPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { ArticleDetailPage } from './pages/ArticleDetailPage';
+import { CommunityPage } from './pages/CommunityPage';
+import { CommunityProfilePage } from './pages/CommunityProfilePage';
+import { TripPlannerPage } from './pages/TripPlannerPage';
+import { TimelinePage } from './pages/TimelinePage';
+import { StoryModePage } from './pages/StoryModePage';
+import { VoicesPage } from './pages/VoicesPage';
+import { PassportPage } from './pages/PassportPage';
 
 export default function App() {
   return (
@@ -36,10 +43,20 @@ export default function App() {
               <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/explore" element={<ExplorePage />} />
+                <Route path="/district-explorer" element={<DistrictDetailPage />} />
+                <Route path="/district/:id" element={<DistrictDetailPage />} />
+                <Route path="/timeline" element={<TimelinePage />} />
+                <Route path="/stories" element={<StoryModePage />} />
+                <Route path="/stories/:slug" element={<StoryModePage />} />
                 <Route path="/culture" element={<DiscoveryPage />} />
                 <Route path="/culture/:slug" element={<CulturalDetailPage />} />
+                <Route path="/voices" element={<VoicesPage />} />
+                <Route path="/community" element={<CommunityPage />} />
+                <Route path="/community/profile/:accountId" element={<CommunityProfilePage />} />
+                <Route path="/trip-planner" element={<TripPlannerPage />} />
+                <Route path="/passport" element={<PassportPage />} />
+                <Route path="/passport/share/:accountId" element={<PassportPage />} />
                 <Route path="/article/:slug" element={<ArticleDetailPage />} />
-                <Route path="/district/:id" element={<DistrictDetailPage />} />
                 <Route path="/about" element={<AboutPage />} />
 
                 {/* Auth & Password Recovery */}

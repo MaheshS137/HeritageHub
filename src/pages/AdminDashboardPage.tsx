@@ -25,6 +25,51 @@ interface AdminStats {
   totalMonuments: number;
   pendingArticles: number;
   publishedArticles: number;
+  openCommunityReports?: number;
+  pendingVoices?: number;
+  openVoicesReports?: number;
+}
+
+interface AdminVoiceSubmission {
+  id: string;
+  author_name: string;
+  title: string;
+  story: string;
+  district_name: string;
+  category: string;
+  image_url: string;
+  status: 'PENDING_REVIEW' | 'APPROVED' | 'REJECTED';
+  admin_note: string;
+  created_at: string;
+}
+
+interface AdminVoiceReport {
+  id: string;
+  submission_id: string;
+  reporter_name: string;
+  reason: string;
+  status: 'OPEN' | 'DISMISSED' | 'ACTIONED';
+  admin_note: string;
+  created_at: string;
+  submission_title: string;
+  submission_author_name: string;
+  submission_district_name: string;
+}
+
+interface CommunityReportRow {
+  id: string;
+  post_id: string;
+  reporter_name: string;
+  reason: string;
+  status: 'OPEN' | 'DISMISSED' | 'ACTIONED';
+  admin_note: string;
+  created_at: string;
+  post_title: string;
+  post_content: string;
+  post_author_name: string;
+  post_district_name: string;
+  post_image_url: string;
+  post_status: string;
 }
 
 interface AdminArticle {
@@ -54,7 +99,7 @@ interface AdminMonument {
   cultural_significance: string;
 }
 
-type AdminTab = 'articles' | 'users' | 'monuments' | 'categories';
+type AdminTab = 'articles' | 'users' | 'monuments' | 'categories' | 'community' | 'voices';
 
 export function AdminDashboardPage() {
   const { user, logout } = useAuth();
@@ -67,6 +112,11 @@ export function AdminDashboardPage() {
   const [articles, setArticles] = useState<AdminArticle[]>([]);
   const [accounts, setAccounts] = useState<AuthAccount[]>([]);
   const [monuments, setMonuments] = useState<AdminMonument[]>([]);
+  const [communityReports, setCommunityReports] = useState<CommunityReportRow[]>([]);
+  const [voiceSubmissions, setVoiceSubmissions] = useState<AdminVoiceSubmission[]>([]);
+  const [voiceReports, setVoiceReports] = useState<AdminVoiceReport[]>([]);
+  const [voiceRejectId, setVoiceRejectId] = useState<string | null>(null);
+  const [voiceRejectNote, setVoiceRejectNote] = useState('');
 
   const [userSearch, setUserSearch] = useState('');
   const [roleFilter, setRoleFilter] = useState('ALL');
@@ -112,16 +162,24 @@ export function AdminDashboardPage() {
   const [recSummary, setRecSummary] = useState('');
 
   const loadAll = async () => {
-    const [sRes, aRes, uRes, mRes] = await Promise.all([
+    const [sRes, aRes, uRes, mRes, rRes, vRes] = await Promise.all([
       fetch('/api/admin/stats'),
       fetch('/api/admin/articles'),
       fetch(`/api/admin/users?role=${encodeURIComponent(roleFilter)}&q=${encodeURIComponent(userSearch)}`),
       fetch('/api/admin/monuments'),
+      fetch('/api/admin/community/reports'),
+      fetch('/api/admin/voices'),
     ]);
     if (sRes.ok) setStats(await sRes.json());
     if (aRes.ok) setArticles((await aRes.json()).articles || []);
     if (uRes.ok) setAccounts((await uRes.json()).users || []);
     if (mRes.ok) setMonuments((await mRes.json()).monuments || []);
+    if (rRes.ok) setCommunityReports((await rRes.json()).reports || []);
+    if (vRes.ok) {
+      const vData = await vRes.json();
+      setVoiceSubmissions(vData.submissions || []);
+      setVoiceReports(vData.reports || []);
+    }
   };
 
   useEffect(() => {
@@ -325,13 +383,85 @@ export function AdminDashboardPage() {
     }
   };
 
+  const handleCommunityReportAction = async (
+    reportId: string,
+    action: 'dismiss' | 'remove-post',
+  ) => {
+    const res = await fetch(`/api/admin/community/reports/${encodeURIComponent(reportId)}/${action}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({}),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      setBanner({ type: 'err', text: data.error || 'Could not process community report.' });
+      return;
+    }
+    setBanner({
+      type: 'ok',
+      text: action === 'remove-post' ? 'Reported community post removed.' : 'Community report dismissed.',
+    });
+    loadAll();
+  };
+
+  const handleApproveVoice = async (id: string) => {
+    const res = await fetch(`/api/admin/voices/${encodeURIComponent(id)}/approve`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ note: 'Approved for public Voices of Karnataka archive.' }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      setBanner({ type: 'err', text: data.error || 'Could not approve submission.' });
+      return;
+    }
+    setBanner({ type: 'ok', text: data.message || 'Voice submission approved.' });
+    loadAll();
+  };
+
+  const handleRejectVoice = async (id: string) => {
+    const res = await fetch(`/api/admin/voices/${encodeURIComponent(id)}/reject`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ note: voiceRejectNote || 'Declined during archival review.' }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      setBanner({ type: 'err', text: data.error || 'Could not reject submission.' });
+      return;
+    }
+    setVoiceRejectId(null);
+    setVoiceRejectNote('');
+    setBanner({ type: 'ok', text: data.message || 'Voice submission rejected.' });
+    loadAll();
+  };
+
+  const handleVoiceReportAction = async (reportId: string, action: 'dismiss' | 'unpublish') => {
+    const res = await fetch(`/api/admin/voices/reports/${encodeURIComponent(reportId)}/${action}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({}),
+    });
+    if (res.ok) {
+      setBanner({
+        type: 'ok',
+        text:
+          action === 'unpublish'
+            ? 'Voices entry unpublished and report resolved.'
+            : 'Voices report dismissed.',
+      });
+      loadAll();
+    }
+  };
+
   const statItems = [
     { label: t('dashboard.admin.statsUsers', 'Total Users'), value: stats?.totalUsers ?? 0 },
     { label: t('dashboard.admin.statsJournalists', 'Total Journalists'), value: stats?.totalJournalists ?? 0 },
     { label: t('dashboard.admin.statsDistricts', 'Total Districts'), value: stats?.totalDistricts ?? 31 },
     { label: t('dashboard.admin.statsMonuments', 'Total Monuments'), value: stats?.totalMonuments ?? 0 },
     { label: t('dashboard.admin.statsPending', 'Pending Articles'), value: stats?.pendingArticles ?? 0 },
-    { label: t('dashboard.admin.statsPublished', 'Published Articles'), value: stats?.publishedArticles ?? 0 },
+    { label: 'Pending Voices', value: stats?.pendingVoices ?? 0 },
+    { label: 'Open Reports', value: (stats?.openCommunityReports ?? 0) + (stats?.openVoicesReports ?? 0) },
   ];
 
   return (
@@ -360,7 +490,7 @@ export function AdminDashboardPage() {
 
       <div className="max-w-[1240px] mx-auto px-5 sm:px-8 pt-8 space-y-8">
         {/* Live Tabular KPIs */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-4">
           {statItems.map((s) => (
             <div key={s.label} className="bg-[#FFFFFF] border border-[#EADEC8] rounded-xl p-4">
               <div className="font-serif text-2xl sm:text-3xl text-[#C92332] tabular-nums">{s.value}</div>
@@ -374,16 +504,21 @@ export function AdminDashboardPage() {
           {(
             [
               ['articles', t('dashboard.admin.tabArticles', 'Article Review')],
+              ['voices', `Voices Review${stats?.pendingVoices ? ` (${stats.pendingVoices})` : ''}`],
               ['users', t('dashboard.admin.tabUsers', 'Users & Journalists')],
               ['monuments', t('dashboard.admin.tabMonuments', 'Monuments & Districts')],
               ['categories', t('dashboard.admin.tabCategories', 'Categories & Records')],
+              [
+                'community',
+                `Community Moderation${stats?.openCommunityReports ? ` (${stats.openCommunityReports})` : ''}`,
+              ],
             ] as [AdminTab, string][]
           ).map(([key, label]) => (
             <button
               key={key}
               type="button"
               onClick={() => setTab(key)}
-              className={`px-4 py-2 text-xs font-semibold rounded-md cursor-pointer transition-colors ${
+              className={`px-4 py-2 text-xs font-semibold rounded-md cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
                 tab === key ? 'bg-[#C92332] text-[#FFFFFF]' : 'bg-[#FBF6E8] text-[#292522] hover:bg-[#F8C928]/40'
               }`}
             >
@@ -993,6 +1128,236 @@ export function AdminDashboardPage() {
                 ))}
               </div>
             </div>
+          </div>
+        )}
+        {/* TAB 5: Community Moderation */}
+        {tab === 'community' && (
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="font-serif text-2xl text-[#292522]">
+                Reported Community Posts ({communityReports.length})
+              </h2>
+            </div>
+
+            {communityReports.length === 0 ? (
+              <div className="bg-[#FFFFFF] border border-[#EADEC8] rounded-xl p-10 text-center text-sm text-[#77716B]">
+                No community posts have been reported. The Heritage Community feed is clear.
+              </div>
+            ) : (
+              communityReports.map((rep) => (
+                <article
+                  key={rep.id}
+                  className="bg-[#FFFFFF] border border-[#EADEC8] rounded-xl p-5 flex flex-col lg:flex-row gap-5"
+                >
+                  {rep.post_image_url && (
+                    <img
+                      src={rep.post_image_url}
+                      alt={rep.post_title || 'Reported post'}
+                      className="w-full lg:w-48 h-36 object-cover rounded-lg border border-[#EADEC8] shrink-0"
+                    />
+                  )}
+                  <div className="flex-1 space-y-2">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#77716B]">
+                      <span
+                        className={`font-semibold ${
+                          rep.status === 'OPEN' ? 'text-[#C92332]' : 'text-[#77716B]'
+                        }`}
+                      >
+                        {rep.status}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>Reported by {rep.reporter_name}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>Post Author: {rep.post_author_name}</span>
+                      {rep.post_district_name && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span>{rep.post_district_name}</span>
+                        </>
+                      )}
+                    </div>
+
+                    {rep.post_title && (
+                      <h3 className="font-serif text-xl text-[#292522]">{rep.post_title}</h3>
+                    )}
+                    <p className="text-sm text-[#292522] line-clamp-3">{rep.post_content}</p>
+
+                    <div className="p-3 rounded-lg bg-[#FBF6E8] border border-[#EADEC8] text-xs">
+                      <strong className="text-[#941D2A]">Report Reason:</strong>{' '}
+                      <span className="text-[#292522]">{rep.reason}</span>
+                    </div>
+
+                    {rep.status === 'OPEN' ? (
+                      <div className="pt-2 flex flex-wrap items-center gap-2.5">
+                        <button
+                          type="button"
+                          onClick={() => handleCommunityReportAction(rep.id, 'remove-post')}
+                          className="px-3.5 py-2 text-xs font-semibold bg-[#C92332] hover:bg-[#941D2A] text-[#FFFFFF] rounded-md cursor-pointer"
+                        >
+                          Remove Post
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleCommunityReportAction(rep.id, 'dismiss')}
+                          className="px-3.5 py-2 text-xs font-semibold border border-[#EADEC8] hover:border-[#292522] text-[#292522] rounded-md cursor-pointer"
+                        >
+                          Dismiss Report
+                        </button>
+                      </div>
+                    ) : (
+                      <p className="text-xs text-[#77716B] italic">
+                        Resolution: {rep.admin_note || rep.status}
+                      </p>
+                    )}
+                  </div>
+                </article>
+              ))
+            )}
+          </div>
+        )}
+
+        {/* TAB 6: Voices of Karnataka Approval & Reports */}
+        {tab === 'voices' && (
+          <div className="space-y-8">
+            <div className="space-y-4">
+              <h2 className="font-serif text-2xl text-[#292522]">
+                Voices of Karnataka Submissions ({voiceSubmissions.length})
+              </h2>
+              {voiceSubmissions.length === 0 ? (
+                <div className="bg-[#FFFFFF] border border-[#EADEC8] rounded-xl p-10 text-center text-sm text-[#77716B]">
+                  No Voices of Karnataka submissions yet.
+                </div>
+              ) : (
+                voiceSubmissions.map((v) => (
+                  <article
+                    key={v.id}
+                    className="bg-[#FFFFFF] border border-[#EADEC8] rounded-xl p-5 flex flex-col lg:flex-row gap-5"
+                  >
+                    {v.image_url && (
+                      <img
+                        src={v.image_url}
+                        alt={v.title}
+                        className="w-full lg:w-48 h-36 object-cover rounded-lg border border-[#EADEC8] shrink-0"
+                      />
+                    )}
+                    <div className="flex-1 space-y-2">
+                      <div className="flex flex-wrap items-center gap-2 text-xs">
+                        <span
+                          className={`font-semibold uppercase tracking-[0.1em] ${
+                            v.status === 'PENDING_REVIEW'
+                              ? 'text-amber-700'
+                              : v.status === 'APPROVED'
+                                ? 'text-emerald-700'
+                                : 'text-[#C92332]'
+                          }`}
+                        >
+                          {v.status}
+                        </span>
+                        <span className="text-[#77716B]">·</span>
+                        <span className="text-[#941D2A] font-medium">{v.district_name}</span>
+                        <span className="text-[#77716B]">·</span>
+                        <span className="text-[#77716B]">{v.category}</span>
+                        <span className="text-[#77716B]">·</span>
+                        <span className="text-[#77716B]">By {v.author_name}</span>
+                      </div>
+                      <h3 className="font-serif text-xl text-[#292522]">{v.title}</h3>
+                      <p className="text-sm text-[#292522]/90 leading-relaxed">{v.story}</p>
+
+                      {voiceRejectId === v.id ? (
+                        <div className="pt-2 flex flex-col sm:flex-row gap-2">
+                          <input
+                            type="text"
+                            value={voiceRejectNote}
+                            onChange={(e) => setVoiceRejectNote(e.target.value)}
+                            placeholder="Optional feedback for contributor..."
+                            className="flex-1 px-3 py-2 text-xs border border-[#EADEC8] rounded-md bg-[#FFFDF7]"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => handleRejectVoice(v.id)}
+                            className="px-3.5 py-2 text-xs font-semibold bg-[#C92332] text-[#FFFFFF] rounded-md cursor-pointer"
+                          >
+                            Confirm Reject
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setVoiceRejectId(null);
+                              setVoiceRejectNote('');
+                            }}
+                            className="px-3 py-2 text-xs border border-[#EADEC8] rounded-md cursor-pointer"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="pt-2 flex flex-wrap items-center gap-2">
+                          {v.status !== 'APPROVED' && (
+                            <button
+                              type="button"
+                              onClick={() => handleApproveVoice(v.id)}
+                              className="px-3.5 py-2 text-xs font-semibold bg-emerald-700 hover:bg-emerald-800 text-[#FFFFFF] rounded-md cursor-pointer"
+                            >
+                              Approve &amp; Publish
+                            </button>
+                          )}
+                          {v.status !== 'REJECTED' && (
+                            <button
+                              type="button"
+                              onClick={() => setVoiceRejectId(v.id)}
+                              className="px-3.5 py-2 text-xs font-semibold border border-[#C92332] text-[#941D2A] hover:bg-[#C92332] hover:text-[#FFFFFF] rounded-md cursor-pointer"
+                            >
+                              Reject / Unpublish
+                            </button>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </article>
+                ))
+              )}
+            </div>
+
+            {voiceReports.length > 0 && (
+              <div className="space-y-3 pt-4 border-t border-[#EADEC8]">
+                <h3 className="font-serif text-xl text-[#292522]">
+                  Reported Voices Entries ({voiceReports.length})
+                </h3>
+                {voiceReports.map((vr) => (
+                  <div
+                    key={vr.id}
+                    className="bg-[#FBF6E8] border border-[#EADEC8] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  >
+                    <div className="space-y-1">
+                      <p className="text-xs text-[#77716B]">
+                        <strong className="text-[#941D2A]">{vr.status}</strong> · Reported by{' '}
+                        {vr.reporter_name} · {vr.submission_district_name}
+                      </p>
+                      <p className="font-serif text-base text-[#292522]">{vr.submission_title}</p>
+                      <p className="text-xs text-[#292522]">Reason: {vr.reason}</p>
+                    </div>
+                    {vr.status === 'OPEN' && (
+                      <div className="flex items-center gap-2 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => handleVoiceReportAction(vr.id, 'unpublish')}
+                          className="px-3 py-1.5 text-xs font-semibold bg-[#C92332] text-[#FFFFFF] rounded-md cursor-pointer"
+                        >
+                          Unpublish Entry
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleVoiceReportAction(vr.id, 'dismiss')}
+                          className="px-3 py-1.5 text-xs font-semibold border border-[#EADEC8] bg-[#FFFFFF] rounded-md cursor-pointer"
+                        >
+                          Dismiss
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         )}
       </div>

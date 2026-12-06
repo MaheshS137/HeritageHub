@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, Sparkles } from 'lucide-react';
 import { useI18n } from '../i18n/I18nContext';
+import { triggerReplayIntro } from './OpeningExperience';
 
 export function Footer() {
   const { t } = useI18n();
@@ -40,28 +41,43 @@ export function Footer() {
             </h3>
             <ul className="space-y-3 text-sm text-[#FFFDF7]/85">
               <li>
-                <Link to="/" className="hover:text-[#F8C928] transition-colors">
-                  {t('nav.home', 'Home')}
-                </Link>
-              </li>
-              <li>
                 <Link to="/explore" className="hover:text-[#F8C928] transition-colors">
-                  {t('nav.explore', 'Explore Karnataka')}
+                  {t('nav.explore', 'Explore Map')}
                 </Link>
               </li>
               <li>
-                <Link to="/culture" className="hover:text-[#F8C928] transition-colors">
-                  {t('nav.culture', 'Cultural Heritage')}
+                <Link to="/district-explorer" className="hover:text-[#F8C928] transition-colors">
+                  {t('nav.districtExplorer', 'District Tree')}
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="hover:text-[#F8C928] transition-colors">
-                  {t('nav.about', 'About')}
+                <Link to="/timeline" className="hover:text-[#F8C928] transition-colors">
+                  {t('nav.timeline', 'Historical Timeline')}
                 </Link>
               </li>
               <li>
-                <Link to="/auth" className="hover:text-[#F8C928] transition-colors">
-                  {t('nav.signIn', 'Sign In')}
+                <Link to="/stories" className="hover:text-[#F8C928] transition-colors">
+                  {t('nav.stories', 'Story Mode')}
+                </Link>
+              </li>
+              <li>
+                <Link to="/voices" className="hover:text-[#F8C928] transition-colors">
+                  {t('nav.voices', 'Voices of Karnataka')}
+                </Link>
+              </li>
+              <li>
+                <Link to="/passport" className="hover:text-[#F8C928] transition-colors">
+                  {t('nav.passport', 'Heritage Passport')}
+                </Link>
+              </li>
+              <li>
+                <Link to="/community" className="hover:text-[#F8C928] transition-colors">
+                  {t('nav.community', 'Community')}
+                </Link>
+              </li>
+              <li>
+                <Link to="/trip-planner" className="hover:text-[#F8C928] transition-colors">
+                  {t('nav.tripPlanner', 'Trip Planner')}
                 </Link>
               </li>
             </ul>
@@ -91,6 +107,16 @@ export function Footer() {
               <li>
                 <Link to="/district/vijayapura" className="hover:text-[#F8C928] transition-colors">
                   Vijayapura (Gol Gumbaz)
+                </Link>
+              </li>
+              <li>
+                <Link to="/about" className="hover:text-[#F8C928] transition-colors">
+                  {t('nav.about', 'About HeritageHub')}
+                </Link>
+              </li>
+              <li>
+                <Link to="/auth" className="hover:text-[#F8C928] transition-colors">
+                  {t('nav.signIn', 'Sign In')}
                 </Link>
               </li>
             </ul>
@@ -138,19 +164,29 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Copyright & Back-to-top */}
+        {/* Bottom Copyright, Replay Intro & Back-to-top */}
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#FFFDF7]/75">
           <p>
             © {new Date().getFullYear()} {t('footer.copyright')}
           </p>
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#F8C928] hover:text-[#FFFDF7] transition-colors cursor-pointer"
-          >
-            <span>{t('footer.backToTop', 'Back to top')}</span>
-            <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
-          </button>
+          <div className="flex items-center gap-5">
+            <button
+              type="button"
+              onClick={triggerReplayIntro}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#FFFDF7]/80 hover:text-[#F8C928] transition-colors cursor-pointer"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-[#F8C928]" aria-hidden="true" />
+              <span>Replay Intro</span>
+            </button>
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#F8C928] hover:text-[#FFFDF7] transition-colors cursor-pointer"
+            >
+              <span>{t('footer.backToTop', 'Back to top')}</span>
+              <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </div>
     </footer>

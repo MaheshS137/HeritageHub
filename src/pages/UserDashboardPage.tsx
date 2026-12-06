@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Bookmark, Clock, Globe, Heart, Loader2, LogOut, MapPin, Trash2, UserCheck } from 'lucide-react';
+import { Bookmark, Clock, Eye, Globe, Heart, Loader2, Lock, LogOut, MapPin, Trash2, UserCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useI18n, type SupportedLanguage } from '../i18n/I18nContext';
 import { PasswordField } from '../components/auth/PasswordField';
@@ -46,6 +46,7 @@ export function UserDashboardPage() {
 
   const [fullName, setFullName] = useState(user?.fullName || '');
   const [bioIntro, setBioIntro] = useState(user?.bioIntro || '');
+  const [profilePublic, setProfilePublic] = useState(Boolean(user?.profilePublic));
   const [profileSaving, setProfileSaving] = useState(false);
   const [profileFeedback, setProfileFeedback] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
 
@@ -74,6 +75,7 @@ export function UserDashboardPage() {
     if (user) {
       setFullName(user.fullName);
       setBioIntro(user.bioIntro || '');
+      setProfilePublic(Boolean(user.profilePublic));
     }
     loadDashboard();
   }, [user]);
@@ -86,7 +88,7 @@ export function UserDashboardPage() {
       const res = await fetch('/api/user/profile', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ fullName, bioIntro, preferredLanguage: lang }),
+        body: JSON.stringify({ fullName, bioIntro, preferredLanguage: lang, profilePublic }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -168,6 +170,12 @@ export function UserDashboardPage() {
             </h1>
           </div>
           <div className="flex flex-wrap items-center gap-3">
+            <Link
+              to="/passport"
+              className="px-4 py-2 text-xs font-semibold bg-[#C92332] text-[#FFFFFF] hover:bg-[#941D2A] rounded-md whitespace-nowrap"
+            >
+              My Heritage Passport
+            </Link>
             <Link
               to="/explore"
               className="px-4 py-2 text-xs font-semibold bg-[#F8C928] text-[#201C1B] hover:bg-[#eab915] rounded-md whitespace-nowrap"
@@ -401,6 +409,36 @@ export function UserDashboardPage() {
                     </button>
                   ))}
                 </div>
+              </div>
+
+              <div className="p-3.5 rounded-lg border border-[#EADEC8] bg-[#FBF6E8]/60">
+                <label className="flex items-start gap-3 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={profilePublic}
+                    onChange={(e) => setProfilePublic(e.target.checked)}
+                    className="mt-1 h-4 w-4 accent-[#C92332] rounded border-[#EADEC8]"
+                  />
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-[#292522]">
+                      {profilePublic ? (
+                        <Eye className="w-3.5 h-3.5 text-[#C92332]" />
+                      ) : (
+                        <Lock className="w-3.5 h-3.5 text-[#941D2A]" />
+                      )}
+                      <span>
+                        {profilePublic
+                          ? 'Public Community Profile Enabled'
+                          : 'Private Profile (Default)'}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-[#77716B] mt-0.5 leading-relaxed">
+                      {profilePublic
+                        ? 'Visitors can view your display name, bio, interests, and published posts. Your email, saved trips, and private records always remain hidden.'
+                        : 'Your profile page is private and cannot be viewed by visitors or other users. Turn this on if you want to share your public heritage profile.'}
+                    </p>
+                  </div>
+                </label>
               </div>
 
               <button

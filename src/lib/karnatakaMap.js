@@ -242,13 +242,18 @@ export function createKarnatakaDistrictMap(L, containerEl, options = {}) {
       let icon;
       let zIndexOffset = isSelected ? 900 : 200;
 
+      const safeImgUrl = escapeHtml(
+        typeof imgUrl === 'string' && (imgUrl.startsWith('/') || imgUrl.startsWith('https://'))
+          ? imgUrl
+          : '/images/hero-hampi.jpg',
+      );
       if (showThumb) {
         placedPoints.push(pt);
         const delayMs = (idx % 6) * 280;
         const html = `
           <div class="hh-thumb-marker ${isSelected ? 'is-selected' : ''}" style="animation-delay:${delayMs}ms" title="${safeMonument}">
-            <img src="${imgUrl}" alt="${safeMonument}" loading="eager" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
-            <span class="hh-thumb-fallback" style="display:none;">${initial}</span>
+            <img src="${safeImgUrl}" alt="${safeMonument}" loading="eager" />
+            <span class="hh-thumb-fallback" style="display:none;">${escapeHtml(initial)}</span>
           </div>
         `;
         icon = L.divIcon({
@@ -278,7 +283,7 @@ export function createKarnatakaDistrictMap(L, containerEl, options = {}) {
 
       const tooltipHtml = `
         <div class="hh-tooltip-card">
-          <img src="${imgUrl}" alt="" onerror="this.style.display='none'" />
+          <img src="${safeImgUrl}" alt="" />
           <div>
             <div class="hh-tooltip-title">${safeName}</div>
             <div class="hh-tooltip-sub">${safeMonument}</div>
@@ -370,7 +375,7 @@ export function createKarnatakaDistrictMap(L, containerEl, options = {}) {
   }
 
   function setDistricts(nextDistricts) {
-    if (Array.isArray(nextDistricts) && nextDistricts.length > 0) {
+    if (Array.isArray(nextDistricts)) {
       districtsData = [...nextDistricts];
       renderMonumentMarkers();
     }

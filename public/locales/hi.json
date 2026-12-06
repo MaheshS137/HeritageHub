@@ -1,8 +1,11 @@
 {
   "nav": {
     "home": "मुख्य पृष्ठ",
-    "explore": "कर्नाटक का अन्वेषण करें",
-    "culture": "सांस्कृतिक विरासत",
+    "explore": "मानचित्र",
+    "districtExplorer": "जिला वृक्ष",
+    "culture": "विरासत",
+    "community": "समुदाय",
+    "tripPlanner": "यात्रा योजना",
     "about": "हमारे बारे में",
     "search": "खोजें",
     "signIn": "लॉग इन",

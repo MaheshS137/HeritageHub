@@ -1,8 +1,11 @@
 {
   "nav": {
     "home": "ಮುಖಪುಟ",
-    "explore": "ಕರ್ನಾಟಕವನ್ನು ಅನ್ವೇಷಿಸಿ",
-    "culture": "ಸಾಂಸ್ಕೃತಿಕ ಪರಂಪರೆ",
+    "explore": "ನಕ್ಷೆ",
+    "districtExplorer": "ಜಿಲ್ಲಾ ವೃಕ್ಷ",
+    "culture": "ಪರಂಪರೆ",
+    "community": "ಸಮುದಾಯ",
+    "tripPlanner": "ಪ್ರವಾಸ ಯೋಜನೆ",
     "about": "ನಮ್ಮ ಬಗ್ಗೆ",
     "search": "ಹುಡುಕಿ",
     "signIn": "ಲಾಗಿನ್",

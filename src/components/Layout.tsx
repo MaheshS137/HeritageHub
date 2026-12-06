@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
+import { OpeningExperience } from './OpeningExperience';
 import { PageTransition } from './motion/MotionPrimitives';
 
 interface LayoutProps {
@@ -24,6 +25,7 @@ export function Layout({ children }: LayoutProps) {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FFFDF7] text-[#292522]">
+      <OpeningExperience />
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#C92332] focus:text-[#FFFFFF] focus:text-sm focus:font-semibold focus:rounded-md"

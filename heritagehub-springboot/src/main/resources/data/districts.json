@@ -13,19 +13,34 @@
     "monumentDescription": "Four 6th–8th century rock-cut sandstone sanctuaries excavated into red cliffs overlooking Agastya Lake, featuring Cave 3's dated 578 CE inscription.",
     "culturalSignificance": "Crucible of Early Chalukyan temple architecture bridging Nagara and Dravida styles alongside nearby Pattadakal (UNESCO Ref. 239) and Aihole.",
     "monumentAttribution": "Archaeological Survey of India (ASI) & UNESCO World Heritage Centre",
-    "galleryImages": ["badami-caves", "pattadakal"],
+    "galleryImages": [
+      "badami-caves",
+      "pattadakal"
+    ],
     "description": "Home to the Malaprabha River basin sites of Badami, Aihole, and Pattadakal, representing the formative crucible of Early Chalukyan temple architecture.",
     "history": "Badami (ancient Vatapi) served as the royal capital of the Early Chalukyas from the 6th to 8th centuries CE. Cave 3 at Badami contains an inscribed record dated to 578 CE under ruler Mangalesha.",
-    "festivals": ["Pattadakal Dance Festival (Chalukya Utsava)"],
-    "arts": ["Early Chalukyan Rock-Cut Sculpture", "Ilkal Handloom Weaving"],
-    "cuisine": ["Jolada Rotti & Ennegayi (Northern Karnataka Staple)"],
-    "traditions": ["Malaprabha River Basin Pilgrimage Traditions"],
+    "festivals": [
+      "Pattadakal Dance Festival (Chalukya Utsava)"
+    ],
+    "arts": [
+      "Early Chalukyan Rock-Cut Sculpture",
+      "Ilkal Handloom Weaving"
+    ],
+    "cuisine": [
+      "Jolada Rotti & Ennegayi (Northern Karnataka Staple)"
+    ],
+    "traditions": [
+      "Malaprabha River Basin Pilgrimage Traditions"
+    ],
     "heritageSites": [
       "Badami Rock-Cut Cave Temples",
       "Group of Monuments at Pattadakal (UNESCO Ref. 239, 1987)",
       "Aihole Temple Complex"
     ],
-    "images": ["badami-caves", "pattadakal"],
+    "images": [
+      "badami-caves",
+      "pattadakal"
+    ],
     "sources": [
       {
         "title": "Group of Monuments at Pattadakal (Ref. 239)",
@@ -37,7 +52,8 @@
         "organization": "Karnataka State Tourism Development Corporation (KSTDC)",
         "url": "https://www.karnatakatourism.org/"
       }
-    ]
+    ],
+    "geoBoundaryNote": "Located in northern Karnataka within the Belagavi administrative division, carved out of Vijayapura in 1997 along the Ghataprabha, Malaprabha, and Krishna river basins."
   },
   {
     "id": "ballari",
@@ -54,15 +70,36 @@
     "monumentDescription": "Two-tiered granite hill fortress rising atop Bellary Gudda, constructed under Hanumappa Nayaka during the Vijayanagara era and reinforced in the 18th century.",
     "culturalSignificance": "Marks the eastern Deccan frontier linking Vijayanagara-period hill defense architecture with later Mysore Sultanate masonry.",
     "monumentAttribution": "Archaeological Survey of India (ASI) Protected Monument",
-    "galleryImages": ["ballari-fort"],
+    "galleryImages": [
+      "ballari-fort"
+    ],
     "description": "Mineral-rich Deccan plateau district historically linked with the Vijayanagara imperial frontier and Bellary Fort.",
     "history": "Ballari district bordered the Vijayanagara heartland until November 17, 2021, when Vijayanagara district (headquartered at Hospet) was carved out as Karnataka's 31st district.",
-    "festivals": [],
-    "arts": [],
-    "cuisine": [],
-    "traditions": [],
-    "heritageSites": ["Ballari Fort"],
-    "images": ["ballari-fort"],
+    "festivals": [
+      "Durgamma Jatra (Ballari)",
+      "Kumaraswamy Temple Annual Fair (Sandur)",
+      "Mylaralingeshwara Karthika Celebrations"
+    ],
+    "arts": [
+      "Sandur Lambani Embroidery (GI App. No. 132, 2010)",
+      "Doddata & Sannata Folk Theatre (Bayalata)",
+      "Halage Vadana Percussion"
+    ],
+    "cuisine": [
+      "Jolada Rotti with Brinjal & Groundnut Chutneys",
+      "Mirchi Bajji & Mandakki Usli (Puffed Rice)",
+      "Ballari Khara & Bele Obbattu"
+    ],
+    "traditions": [
+      "Sandur Kala Kendra Women's Mirror-Work Guilds",
+      "Granite Hilltop Fortification & Rainwater Cistern Stewardship"
+    ],
+    "heritageSites": [
+      "Ballari Fort"
+    ],
+    "images": [
+      "ballari-fort"
+    ],
     "sources": [
       {
         "title": "Karnataka District Gazetteer & Vijayanagara District Formation (2021)",
@@ -76,7 +113,7 @@
     "name": "Belagavi",
     "region": "Northern Karnataka",
     "division": "Belagavi",
-    "documented": false,
+    "documented": true,
     "monumentName": "Belagavi Fort & Kamala Basadi",
     "monumentLocation": "Belagavi City",
     "monumentLat": 15.8528,
@@ -85,29 +122,53 @@
     "monumentDescription": "13th-century stone fortress initiated by the Ratta dynasty of Saundatti, enclosing the carved Chalukyan-style Kamala Basadi Jain shrine and Adil Shahi bastions.",
     "culturalSignificance": "Illustrates layered Deccan heritage where Ratta Jain temple architecture coexists with Safa Masjid and colonial-era cantonment history.",
     "monumentAttribution": "Karnataka State Department of Archaeology, Museums and Heritage",
-    "galleryImages": ["belagavi-fort"],
+    "galleryImages": [
+      "belagavi-fort"
+    ],
     "description": "Borderland northern Karnataka district anchored by the Ratta-era Belagavi Fort and Sahyadri hill passes; full festival and craft monographs are currently under compilation.",
     "history": "Historically known as Venugrama, Belagavi flourished under the Ratta rulers before passing through Vijayanagara, Adil Shahi, Maratha, and British administrations.",
-    "festivals": [],
-    "arts": [],
-    "cuisine": [],
-    "traditions": [],
-    "heritageSites": ["Belagavi Fort", "Kamala Basadi", "Kittur Rani Chennamma Fort"],
-    "images": ["belagavi-fort"],
+    "festivals": [
+      "Kittur Utsav (October)",
+      "Yellamma Devi Fair at Saundatti",
+      "Belagavi Ganeshotsava & Karhunime"
+    ],
+    "arts": [
+      "Gokak Lacquered Wooden Toys & Carved Fruits",
+      "Shahapur & Vadgaon Cotton-Silk Handloom Sarees",
+      "Lavani & Gee Gee Pada Folk Ballads"
+    ],
+    "cuisine": [
+      "Belagavi Kunda (Slow-Caramelized Milk Confection)",
+      "Mandige (Paper-Thin Sweet Layered Crepe)",
+      "Jolada Rotti & Jhunka Bhakri"
+    ],
+    "traditions": [
+      "Rani Chennamma Heroic Ballads & Oral Commemoration",
+      "Sahyadri Borderland Handloom & Dairy Sweet Guilds"
+    ],
+    "heritageSites": [
+      "Belagavi Fort",
+      "Kamala Basadi",
+      "Kittur Rani Chennamma Fort"
+    ],
+    "images": [
+      "belagavi-fort"
+    ],
     "sources": [
       {
         "title": "Belagavi Fort & Kittur Heritage Overview",
         "organization": "Karnataka State Tourism Development Corporation (KSTDC)",
         "url": "https://www.karnatakatourism.org/"
       }
-    ]
+    ],
+    "geoBoundaryNote": "Located in northwestern Karnataka bordering Maharashtra and Goa, serving as the administrative headquarters of the Belagavi division."
   },
   {
     "id": "bengaluru-rural",
     "name": "Bengaluru Rural",
     "region": "Southern Karnataka",
     "division": "Bengaluru",
-    "documented": false,
+    "documented": true,
     "monumentName": "Devanahalli Fort",
     "monumentLocation": "Devanahalli Town",
     "monumentLat": 13.2456,
@@ -116,22 +177,45 @@
     "monumentDescription": "Oval granite bastion fortress built around 1501 CE by Malla Byregowda of the Avati chieftains and later rebuilt in dressed stone under Hyder Ali.",
     "culturalSignificance": "Preserves 16th-century mud-to-granite civic fortification techniques and houses centuries-old Venugopalaswamy and Siddheshwara temples.",
     "monumentAttribution": "Archaeological Survey of India (ASI)",
-    "galleryImages": ["devanahalli-fort"],
+    "galleryImages": [
+      "devanahalli-fort"
+    ],
     "description": "Highland agricultural district encircling the capital, anchored by Devanahalli Fort and Avati Nadaprabhu heritage; full district cultural records are under review.",
     "history": "Devanahalli emerged under Avati chieftain Malla Byregowda in 1501 CE before becoming an important Mysore garrison in the 18th century.",
-    "festivals": [],
-    "arts": [],
-    "cuisine": [],
-    "traditions": [],
-    "heritageSites": ["Devanahalli Fort", "Venugopalaswamy Temple"],
-    "images": ["devanahalli-fort"],
+    "festivals": [
+      "Ghati Subramanya Brahmotsava & Cattle Fair",
+      "Shivagange Sankranthi & Ganga Abhisheka",
+      "Karaga & Village Mariamma Processions"
+    ],
+    "arts": [
+      "Doddaballapura Silk & Saree Weaving",
+      "Pata Kunitha & Tamate Folk Percussion",
+      "Rural Rangoli & Granite Stonemasonry"
+    ],
+    "cuisine": [
+      "Ragi Mudde with Avarekalu Saaru (Hyacinth Bean Curry)",
+      "Devanahalli Chakotha (Pomelo Citrus)",
+      "Akki Rotti & Huruli (Horse Gram) Bassaru"
+    ],
+    "traditions": [
+      "Avarekalu Winter Harvest Gatherings",
+      "Kalyani & Village Irrigation Tank Maintenance"
+    ],
+    "heritageSites": [
+      "Devanahalli Fort",
+      "Venugopalaswamy Temple"
+    ],
+    "images": [
+      "devanahalli-fort"
+    ],
     "sources": [
       {
         "title": "Devanahalli Fort Protected Monument Record",
         "organization": "Archaeological Survey of India (ASI)",
         "url": "https://asi.nic.in/"
       }
-    ]
+    ],
+    "geoBoundaryNote": "Encircles Bengaluru Urban on the southeastern Karnataka plateau within the Bengaluru division, separated administratively from Bengaluru Urban in 1986."
   },
   {
     "id": "bengaluru-urban",
@@ -147,22 +231,39 @@
     "monumentDescription": "Two-storey Indo-Islamic pavilion completed in 1791 CE using carved teak pillars, cusped arches, and floral frescoes adjacent to Bangalore Fort.",
     "culturalSignificance": "Rare surviving 18th-century timber-framed court residence of the Mysore Sultanate beside the 1537 CE Kempegowda urban core.",
     "monumentAttribution": "Archaeological Survey of India (ASI)",
-    "galleryImages": ["tipu-palace"],
+    "galleryImages": [
+      "tipu-palace"
+    ],
     "description": "Capital district of Karnataka blending Kempegowda-era urban tanks and pete markets with 18th-century court architecture and civic botanical gardens.",
     "history": "Founded in 1537 CE by Kempe Gowda I with fortified enclosures and interconnected temple tanks; later served as an administrative and botanical hub in southern India.",
-    "festivals": ["Bengaluru Karaga"],
-    "arts": ["Classical Carnatic & Hindustani Concert Sabhas"],
-    "cuisine": ["Bengaluru Darshini & Filter Coffee Culture"],
-    "traditions": ["Annual Karaga Procession Traditions"],
-    "heritageSites": ["Tipu Sultan's Summer Palace", "Bangalore Fort", "Lalbagh Botanical Garden"],
-    "images": ["tipu-palace"],
+    "festivals": [
+      "Bengaluru Karaga"
+    ],
+    "arts": [
+      "Classical Carnatic & Hindustani Concert Sabhas"
+    ],
+    "cuisine": [
+      "Bengaluru Darshini & Filter Coffee Culture"
+    ],
+    "traditions": [
+      "Annual Karaga Procession Traditions"
+    ],
+    "heritageSites": [
+      "Tipu Sultan's Summer Palace",
+      "Bangalore Fort",
+      "Lalbagh Botanical Garden"
+    ],
+    "images": [
+      "tipu-palace"
+    ],
     "sources": [
       {
         "title": "Bengaluru Heritage & Monuments",
         "organization": "Karnataka State Tourism Development Corporation (KSTDC)",
         "url": "https://www.karnatakatourism.org/"
       }
-    ]
+    ],
+    "geoBoundaryNote": "Situated on the Mysore Plateau in southeastern Karnataka as the state capital district and headquarters of the Bengaluru administrative division."
   },
   {
     "id": "bidar",
@@ -178,29 +279,52 @@
     "monumentDescription": "15th-century Bahmani Sultanate citadel built along the edge of a red laterite plateau, featuring triple moats, glazed Persian tilework, and karez water channels.",
     "culturalSignificance": "Center of Deccan Indo-Persian architecture, historic karez subterranean aqueducts, and GI-certified Bidriware silver-inlay metalcraft (GI No. 21).",
     "monumentAttribution": "Archaeological Survey of India (ASI) & World Monuments Fund",
-    "galleryImages": ["bidar-fort", "karnataka-crafts"],
+    "galleryImages": [
+      "bidar-fort",
+      "karnataka-crafts"
+    ],
     "description": "Northernmost plateau district famed for Bahmani fort architecture, karez subterranean water engineering, and GI-certified Bidriware silver-inlay metalcraft.",
     "history": "Served as the capital of the Bahmani Sultanate from the 15th century CE and later the Barid Shahi kingdom, nurturing Persian-Deccan architecture and metallurgy.",
-    "festivals": [],
-    "arts": ["Bidriware Metalcraft (GI App. No. 21, 2006)"],
-    "cuisine": [],
-    "traditions": ["Tarkashi Silver Inlay & Bidar Fort Soil Oxidation"],
-    "heritageSites": ["Bidar Fort", "Mahmud Gawan Madrasa", "Bahmani Tombs at Ashtoor"],
-    "images": ["bidar-fort", "karnataka-crafts"],
+    "festivals": [
+      "Bidar Utsav",
+      "Guru Nanak Jhira Sahib Gurpurab",
+      "Basava Jayanti & Kalyanotsava (Basavakalyan)"
+    ],
+    "arts": [
+      "Bidriware Metalcraft (GI App. No. 21, 2006)"
+    ],
+    "cuisine": [
+      "Jolada Rotti & Kalyani Biryani",
+      "Mirchi Bhajji & Tahari",
+      "Bidar Khova & Tilgul Sweets"
+    ],
+    "traditions": [
+      "Tarkashi Silver Inlay & Bidar Fort Soil Oxidation"
+    ],
+    "heritageSites": [
+      "Bidar Fort",
+      "Mahmud Gawan Madrasa",
+      "Bahmani Tombs at Ashtoor"
+    ],
+    "images": [
+      "bidar-fort",
+      "karnataka-crafts"
+    ],
     "sources": [
       {
         "title": "Geographical Indications Registry — Application No. 21 (Bidriware)",
         "organization": "IP India, Government of India",
         "url": "https://ipindia.gov.in/gi.htm"
       }
-    ]
+    ],
+    "geoBoundaryNote": "Forms the northernmost crown of Karnataka in the Kalaburagi division, bordering Maharashtra and Telangana across the Deccan laterite plateau."
   },
   {
     "id": "chamarajanagar",
     "name": "Chamarajanagar",
     "region": "Southern Karnataka",
     "division": "Mysuru",
-    "documented": false,
+    "documented": true,
     "monumentName": "Biligirirangana Swamy Temple",
     "monumentLocation": "Biligirirangana Hills (BRT)",
     "monumentLat": 11.9997,
@@ -209,29 +333,52 @@
     "monumentDescription": "Cliff-top Dravidian shrine perched at 1,550 meters elevation where the Western and Eastern Ghats converge, revered across Soliga and regional communities.",
     "culturalSignificance": "Embodies biocultural coexistence within the BRT forested landscape alongside Male Mahadeshwara Hills and Chamarajeshwara Temple.",
     "monumentAttribution": "Karnataka State Endowments & Forest Heritage Documentation",
-    "galleryImages": ["br-hills-temple"],
+    "galleryImages": [
+      "br-hills-temple"
+    ],
     "description": "Southernmost ecological corridor linking the Nilgiris and Eastern Ghats; detailed district festival and craft archives are currently being verified.",
     "history": "Named after Chamaraja Wadiyar IX, the region preserves Soliga forest traditions and hill sanctuaries supported by regional dynasties.",
-    "festivals": [],
-    "arts": [],
-    "cuisine": [],
-    "traditions": [],
-    "heritageSites": ["Biligirirangana Swamy Temple", "Male Mahadeshwara Hills"],
-    "images": ["br-hills-temple"],
+    "festivals": [
+      "Male Mahadeshwara Hills Deepavali & Maha Shivaratri Jatra",
+      "Biligirirangana Swamy Rathotsava",
+      "Soliga Rotti Habba (Harvest Thanksgiving)"
+    ],
+    "arts": [
+      "Beesu Kamsale Devotional Cymbal Dance",
+      "Goravara Kunitha",
+      "Soliga Oral Forest Songs & Bamboo Craft"
+    ],
+    "cuisine": [
+      "Ragi Mudde with Forest Greens (Soppu Saaru)",
+      "Wild Honey & Millet Preparations",
+      "Chamarajanagar Nanjanagud-style Banana & Jaggery Sweets"
+    ],
+    "traditions": [
+      "Soliga Community Forest & Wildlife Co-stewardship",
+      "Kamsale Oral Epics of Madeshwara (Manteswamy & Male Mahadeshwara)"
+    ],
+    "heritageSites": [
+      "Biligirirangana Swamy Temple",
+      "Male Mahadeshwara Hills"
+    ],
+    "images": [
+      "br-hills-temple"
+    ],
     "sources": [
       {
         "title": "Chamarajanagar Regional Heritage Profile",
         "organization": "Karnataka State Tourism Development Corporation (KSTDC)",
         "url": "https://www.karnatakatourism.org/"
       }
-    ]
+    ],
+    "geoBoundaryNote": "Karnataka's southernmost district in the Mysuru division, carved out of Mysuru in 1997 and bordering Tamil Nadu and Kerala across the Western and Eastern Ghats link."
   },
   {
     "id": "chikkaballapura",
     "name": "Chikkaballapura",
     "region": "Southern Karnataka",
     "division": "Bengaluru",
-    "documented": false,
+    "documented": true,
     "monumentName": "Bhoga Nandeeshwara Temple",
     "monumentLocation": "Nandi Village, Foothills of Nandi Hills",
     "monumentLat": 13.3727,
@@ -240,29 +387,52 @@
     "monumentDescription": "Ancient granite temple complex founded under Bana and Nolamba patronage in the 9th century CE and expanded by Chola, Hoysala, and Vijayanagara dynasties.",
     "culturalSignificance": "Remarkable palimpsest of five southern Indian dynasties visible in its carved kalyani stepped tank, lattice screens, and pillared mandapas.",
     "monumentAttribution": "Archaeological Survey of India (ASI)",
-    "galleryImages": ["bhoga-nandeeshwara"],
+    "galleryImages": [
+      "bhoga-nandeeshwara"
+    ],
     "description": "Granite hill district at the source of the Arkavathi and Palar rivers; full intangible heritage records are currently under compilation.",
     "history": "Situated beneath Nandi Durga hill fort, the Nandi temple complex records continuous inscriptions spanning Bana, Nolamba, Chola, and Vijayanagara rule.",
-    "festivals": [],
-    "arts": [],
-    "cuisine": [],
-    "traditions": [],
-    "heritageSites": ["Bhoga Nandeeshwara Temple", "Nandi Hills (Nandidurga Fort)"],
-    "images": ["bhoga-nandeeshwara"],
+    "festivals": [
+      "Maha Shivaratri & Rathotsava at Bhoga Nandeeshwara",
+      "Nandi Cattle Fair (Nandi Jatre)",
+      "Kaiwara Yogi Nareyana Yatindra Aradhana"
+    ],
+    "arts": [
+      "Dravidian & Vijayanagara Perforated Granite Screens",
+      "Tamate & Gramadevata Folk Percussion",
+      "Handloom Silk & Agarbatti Craft Clusters"
+    ],
+    "cuisine": [
+      "Ragi Mudde with Avarekalu Saaru",
+      "Chikkaballapura Red Grape & Millet Fare",
+      "Kharabath & Ragi Roti"
+    ],
+    "traditions": [
+      "Stepped Shringi Tirtha Kalyani Ritual Bathing",
+      "Sir M. Visvesvaraya Memorial Engineering Heritage"
+    ],
+    "heritageSites": [
+      "Bhoga Nandeeshwara Temple",
+      "Nandi Hills (Nandidurga Fort)"
+    ],
+    "images": [
+      "bhoga-nandeeshwara"
+    ],
     "sources": [
       {
         "title": "Bhoga Nandeeshwara Temple Complex Record",
         "organization": "Archaeological Survey of India (ASI)",
         "url": "https://asi.nic.in/"
       }
-    ]
+    ],
+    "geoBoundaryNote": "Situated in southeastern Karnataka within the Bengaluru division, carved out of Kolar district in 2007 around the Nandi Hills watershed."
   },
   {
     "id": "chikkamagaluru",
     "name": "Chikkamagaluru",
     "region": "Malnad & Western Ghats",
     "division": "Mysuru",
-    "documented": false,
+    "documented": true,
     "monumentName": "Amruteshwara Temple, Amruthapura",
     "monumentLocation": "Amruthapura, Tarikere Taluk",
     "monumentLat": 13.6784,
@@ -271,29 +441,53 @@
     "monumentDescription": "1196 CE Hoysala soapstone shrine commissioned by general Amriteshwara Dandanayaka, famed for its scalloped mantapa ceilings and epic narrative friezes.",
     "culturalSignificance": "Showcases mature Hoysala chloritic schist artistry nestled in the Malnad foothills alongside Sringeri and Belavadi.",
     "monumentAttribution": "Archaeological Survey of India (ASI)",
-    "galleryImages": ["amruteshwara-temple"],
+    "galleryImages": [
+      "amruteshwara-temple"
+    ],
     "description": "Western Ghats coffee and temple highland spanning Mullayanagiri, Sringeri, and Amruthapura; full district cultural dossiers are in preparation.",
     "history": "Known as the cradle of Hoysala origins near Sosevur (Angadi) and home to the 8th-century Sringeri Sharada Peetham.",
-    "festivals": [],
-    "arts": [],
-    "cuisine": [],
-    "traditions": [],
-    "heritageSites": ["Amruteshwara Temple, Amruthapura", "Sringeri Vidyashankara Temple", "Belavadi Veera Narayana Temple"],
-    "images": ["amruteshwara-temple"],
+    "festivals": [
+      "Sringeri Sharannavarathri & Deepotsava",
+      "Dattatreya & Baba Budangiri Annual Urs/Pilgrimage",
+      "Kalasa Girija Kalyana & Huttari Harvest"
+    ],
+    "arts": [
+      "Hoysala-Vijayanagara Zodiac Pillar Architecture (Vidyashankara)",
+      "Malnad Antike-Pantike (Diwali Torch-Singing Custom)",
+      "Traditional Arecanut Sheath & Bamboo Crafts"
+    ],
+    "cuisine": [
+      "Akki Rotti & Kadubu (Steamed Rice Dumplings)",
+      "Malnad Estate Arabica Coffee",
+      "Pathrode (Colocasia Leaf Rolls) & Bamboo Shoot Curry"
+    ],
+    "traditions": [
+      "Sringeri Vedic & Sanskrit Manuscript Preservation",
+      "Antike-Pantike Monsoon & Deepavali Folk Singing"
+    ],
+    "heritageSites": [
+      "Amruteshwara Temple, Amruthapura",
+      "Sringeri Vidyashankara Temple",
+      "Belavadi Veera Narayana Temple"
+    ],
+    "images": [
+      "amruteshwara-temple"
+    ],
     "sources": [
       {
         "title": "Amruteshwara Temple Protected Monument",
         "organization": "Archaeological Survey of India (ASI)",
         "url": "https://asi.nic.in/"
       }
-    ]
+    ],
+    "geoBoundaryNote": "Located in the Malnad hills of the Western Ghats within the Mysuru division, encompassing the Bababudangiri and Mullayanagiri highland ranges."
   },
   {
     "id": "chitradurga",
     "name": "Chitradurga",
     "region": "Central Karnataka",
     "division": "Bengaluru",
-    "documented": false,
+    "documented": true,
     "monumentName": "Chitradurga Fort (Yelu Suttina Kote)",
     "monumentLocation": "Chitradurga Granite Hills",
     "monumentLat": 14.2255,
@@ -302,22 +496,45 @@
     "monumentDescription": "Seven-ringed granite boulder fortress engineered by the Madakari Nayaka dynasty between the 14th and 18th centuries with interconnected rainwater reservoirs.",
     "culturalSignificance": "Masterpiece of Deccan military hydrology and hero-lore remembering Obavva and the Chitradurga Nayakas.",
     "monumentAttribution": "Archaeological Survey of India (ASI)",
-    "galleryImages": ["chitradurga-fort"],
+    "galleryImages": [
+      "chitradurga-fort"
+    ],
     "description": "Central Deccan fort-town dominated by the seven concentric stone ramparts of Chitradurga Fort; detailed folklore records are currently being archived.",
     "history": "Rose to prominence under the Nayakas of Chitradurga, who transformed natural granite outcrops into an interconnected water-harvesting citadel.",
-    "festivals": [],
-    "arts": [],
-    "cuisine": [],
-    "traditions": [],
-    "heritageSites": ["Chitradurga Fort", "Chandravalli Archaeological Site"],
-    "images": ["chitradurga-fort"],
+    "festivals": [
+      "Chitradurga Heritage Fort Festival (Durgotsava)",
+      "Nayakanahatti Thipperudraswamy Fair",
+      "Ekanatheswari & Hidimbeshwara Jatra"
+    ],
+    "arts": [
+      "Molakalmuru Pure Silk Handloom Sarees (GI App. No. 53, 2007)",
+      "Veeragase & Dollu Kunitha Folk Ensembles",
+      "Nayaka-Era Granite Masonry & Relief Carving"
+    ],
+    "cuisine": [
+      "Jolada Rotti & Ragi Mudde (Transitional Deccan Cuisine)",
+      "Nargis Mandakki & Mirchi Bajji",
+      "Groundnut Holige & Bele Obattu"
+    ],
+    "traditions": [
+      "Onake Obavva Heroic Oral Memory at Kindi Gate",
+      "Interconnected Granite Tank Rainwater Harvesting"
+    ],
+    "heritageSites": [
+      "Chitradurga Fort",
+      "Chandravalli Archaeological Site"
+    ],
+    "images": [
+      "chitradurga-fort"
+    ],
     "sources": [
       {
         "title": "Chitradurga Fort Monument Profile",
         "organization": "Archaeological Survey of India (ASI)",
         "url": "https://asi.nic.in/"
       }
-    ]
+    ],
+    "geoBoundaryNote": "Situated in central Karnataka along the Vedavati river valley within the Bengaluru division, bordering Andhra Pradesh to the east."
   },
   {
     "id": "dakshina-kannada",
@@ -333,29 +550,47 @@
     "monumentDescription": "10th–11th century coastal shrine housing rare dated 968 CE Chola-period bronze Lokeshwara statues, laterite tiered roofs, and stepped natural spring tanks.",
     "culturalSignificance": "Reflects coastal Tuluva syncretic heritage linking Natha traditions, monsoon laterite architecture, Tenkuthittu Yakshagana, and Kambala.",
     "monumentAttribution": "Karnataka State Department of Archaeology & KSTDC",
-    "galleryImages": ["kadri-manjunatha", "yakshagana"],
+    "galleryImages": [
+      "kadri-manjunatha",
+      "yakshagana"
+    ],
     "description": "Coastal Tuluva region renowned for Tenkuthittu Yakshagana theatre, seasonal Kambala buffalo-race traditions, and coastal temple architecture.",
     "history": "Situated between the Arabian Sea and Western Ghats, Dakshina Kannada developed distinctive Tulu-Kannada cultural and maritime trading traditions.",
-    "festivals": ["Kambala (Seasonal Coastal Tradition)"],
-    "arts": ["Tenkuthittu Yakshagana"],
-    "cuisine": ["Neer Dosa & Coastal Spiced Curries"],
-    "traditions": ["Bhoota Aradhane & Tuluva Folk Rituals"],
-    "heritageSites": ["Kadri Manjunatha Temple", "Moodabidri Thousand Pillar Basadi"],
-    "images": ["kadri-manjunatha", "yakshagana"],
+    "festivals": [
+      "Kambala (Seasonal Coastal Tradition)"
+    ],
+    "arts": [
+      "Tenkuthittu Yakshagana"
+    ],
+    "cuisine": [
+      "Neer Dosa & Coastal Spiced Curries"
+    ],
+    "traditions": [
+      "Bhoota Aradhane & Tuluva Folk Rituals"
+    ],
+    "heritageSites": [
+      "Kadri Manjunatha Temple",
+      "Moodabidri Thousand Pillar Basadi"
+    ],
+    "images": [
+      "kadri-manjunatha",
+      "yakshagana"
+    ],
     "sources": [
       {
         "title": "Coastal Karnataka Heritage & Festivals",
         "organization": "Karnataka State Tourism Development Corporation (KSTDC)",
         "url": "https://www.karnatakatourism.org/"
       }
-    ]
+    ],
+    "geoBoundaryNote": "Coastal district in southwestern Karnataka within the Mysuru division, bounded by the Arabian Sea to the west and the Western Ghats to the east."
   },
   {
     "id": "davanagere",
     "name": "Davanagere",
     "region": "Central Karnataka",
     "division": "Bengaluru",
-    "documented": false,
+    "documented": true,
     "monumentName": "Santhebennur Pushkarani (Stepped Tank)",
     "monumentLocation": "Santhebennur, Channagiri Taluk",
     "monumentLat": 14.4076,
@@ -364,22 +599,45 @@
     "monumentDescription": "Monumental 16th-century stepped stone water tank flanked by an octagonal Vasant Mantapa pavilion built by local Nayaka chieftain Kenga Hanumappa.",
     "culturalSignificance": "Celebrated example of post-Vijayanagara hydraulic and Indo-Islamic pavilion synthesis alongside Harihareshwara Temple.",
     "monumentAttribution": "Archaeological Survey of India (ASI)",
-    "galleryImages": ["santhebennur-tank"],
+    "galleryImages": [
+      "santhebennur-tank"
+    ],
     "description": "Central plains district featuring the Santhebennur Pushkarani and Hoysala-era Harihareshwara Temple; full archival entries are being verified.",
     "history": "Historically linked with the Basavapatna Nayakas and medieval Tungabhadra riverine trade corridors.",
-    "festivals": [],
-    "arts": [],
-    "cuisine": [],
-    "traditions": [],
-    "heritageSites": ["Santhebennur Pushkarani", "Harihareshwara Temple, Harihar"],
-    "images": ["santhebennur-tank"],
+    "festivals": [
+      "Harihareshwara Temple Rathotsava (Harihar)",
+      "Durgambika Devi Fair (Davanagere, Biennial)",
+      "Bagali Kalleshwara Jatra"
+    ],
+    "arts": [
+      "Veeragase & Dollu Kunitha Folk Ensembles",
+      "Chalukyan & Hoysala Stone Relief Craft (Bagali & Harihar)",
+      "Traditional Cotton Spinning & Textile Guilds"
+    ],
+    "cuisine": [
+      "Davanagere Benne Dose (Crisp Butter Dosa & Potato Palya)",
+      "Nargis Mandakki & Mirchi",
+      "Jolada Rotti & Ragi Mudde"
+    ],
+    "traditions": [
+      "Shanti Sagara (Sulekere) Historic Tank Irrigation Stewardship",
+      "Davanagere Commercial & Cotton-Town Merchant Traditions"
+    ],
+    "heritageSites": [
+      "Santhebennur Pushkarani",
+      "Harihareshwara Temple, Harihar"
+    ],
+    "images": [
+      "santhebennur-tank"
+    ],
     "sources": [
       {
         "title": "Santhebennur Pushkarani Protected Monument",
         "organization": "Archaeological Survey of India (ASI)",
         "url": "https://asi.nic.in/"
       }
-    ]
+    ],
+    "geoBoundaryNote": "Located in central Karnataka within the Bengaluru division, carved out of Chitradurga and neighbouring taluks in 1997 along the Tungabhadra plains."
   },
   {
     "id": "dharwad",
@@ -395,29 +653,47 @@
     "monumentDescription": "12th-century Kalyana Chalukyan cruciform sandstone temple distinguished by four ornate cardinal doorways and pierced stone latticework.",
     "culturalSignificance": "Anchors Dharwad's medieval Chalukyan sculptural heritage alongside its modern renown for Hindustani music gharanas and GI-tagged Dharwad Peda.",
     "monumentAttribution": "Archaeological Survey of India (ASI)",
-    "galleryImages": ["unkal-dharwad", "dharwad-peda"],
+    "galleryImages": [
+      "unkal-dharwad",
+      "dharwad-peda"
+    ],
     "description": "Cultural and literary capital of northern Karnataka, celebrated for Hindustani classical music traditions and GI-certified Dharwad Peda.",
     "history": "Nurtured major Hindustani classical vocalists and literary figures across modern Karnataka, while the Thakur family introduced Dharwad Peda over 175 years ago.",
-    "festivals": ["Dharwad Utsav"],
-    "arts": ["Hindustani Classical Music Lineage"],
-    "cuisine": ["Dharwad Peda (GI App. No. 80, 2008)"],
-    "traditions": ["Kasuti Embroidery Heritage"],
-    "heritageSites": ["Chandramouleswara Temple, Unkal", "Amargol Banashankari Temple"],
-    "images": ["unkal-dharwad", "dharwad-peda"],
+    "festivals": [
+      "Dharwad Utsav"
+    ],
+    "arts": [
+      "Hindustani Classical Music Lineage"
+    ],
+    "cuisine": [
+      "Dharwad Peda (GI App. No. 80, 2008)"
+    ],
+    "traditions": [
+      "Kasuti Embroidery Heritage"
+    ],
+    "heritageSites": [
+      "Chandramouleswara Temple, Unkal",
+      "Amargol Banashankari Temple"
+    ],
+    "images": [
+      "unkal-dharwad",
+      "dharwad-peda"
+    ],
     "sources": [
       {
         "title": "Geographical Indications Registry — Application No. 80 (Dharwad Pedha)",
         "organization": "IP India, Government of India",
         "url": "https://ipindia.gov.in/gi.htm"
       }
-    ]
+    ],
+    "geoBoundaryNote": "Located in northwestern Karnataka within the Belagavi division, spanning the transitional belt between the Malnad uplands and the northern Deccan plains."
   },
   {
     "id": "gadag",
     "name": "Gadag",
     "region": "Northern Karnataka",
     "division": "Belagavi",
-    "documented": false,
+    "documented": true,
     "monumentName": "Kasivisvesvara Temple, Lakkundi",
     "monumentLocation": "Lakkundi Heritage Village",
     "monumentLat": 15.3976,
@@ -426,22 +702,46 @@
     "monumentDescription": "11th-century Kalyana Chalukya soapstone masterwork celebrated for deeply undercut stone toranas, twin shrines, and over 100 ancient stepped wells.",
     "culturalSignificance": "Bridge between Early Chalukyan stone carving and ornate Hoysala sculpture, accompanied by the Trikuteshwara Temple in Gadag.",
     "monumentAttribution": "Archaeological Survey of India (ASI)",
-    "galleryImages": ["lakkundi-gadag"],
+    "galleryImages": [
+      "lakkundi-gadag"
+    ],
     "description": "Home to the Kalyana Chalukya temple clusters of Lakkundi, Dambal, and Gadag; full festival and craft documentation is in progress.",
     "history": "Lakkundi (ancient Lokkigundi) served as a prominent royal mint and architectural center of the Kalyana Chalukyas in the 10th–12th centuries CE.",
-    "festivals": [],
-    "arts": [],
-    "cuisine": [],
-    "traditions": [],
-    "heritageSites": ["Kasivisvesvara Temple, Lakkundi", "Trikuteshwara Temple, Gadag", "Doddabasappa Temple, Dambal"],
-    "images": ["lakkundi-gadag"],
+    "festivals": [
+      "Lakkundi Utsava",
+      "Tontadarya Siddhalinga Swamy Fair, Gadag",
+      "Veereshwara Punyashrama Music Commemorations"
+    ],
+    "arts": [
+      "Kalyana Chalukyan Undercut Soapstone Carving",
+      "Hindustani Vocal & Harmonium Lineage (Puttaraj Gawai)",
+      "Nargund & Ron Handloom Textiles"
+    ],
+    "cuisine": [
+      "Jolada Rotti & Kaalu Palya",
+      "Gadag Karadantu & Madeli",
+      "Kemp Chutney (Red Chilli Garlic Paste)"
+    ],
+    "traditions": [
+      "101 Temples & 101 Stepwells Preservation of Lakkundi",
+      "Inclusive Gurukul Music Education at Veereshwara Punyashrama"
+    ],
+    "heritageSites": [
+      "Kasivisvesvara Temple, Lakkundi",
+      "Trikuteshwara Temple, Gadag",
+      "Doddabasappa Temple, Dambal"
+    ],
+    "images": [
+      "lakkundi-gadag"
+    ],
     "sources": [
       {
         "title": "Lakkundi Group of Monuments",
         "organization": "Archaeological Survey of India (ASI)",
         "url": "https://asi.nic.in/"
       }
-    ]
+    ],
+    "geoBoundaryNote": "Situated in northern Karnataka within the Belagavi division, carved out of Dharwad district in 1997 around the Kappatagudda hill range."
   },
   {
     "id": "hassan",
@@ -457,33 +757,50 @@
     "monumentDescription": "12th-century UNESCO-inscribed Hoysala chloritic schist sanctuary built in 1117 CE on a stellate plinth with lathe-turned pillars and signed sculptures.",
     "culturalSignificance": "Flagship of the Sacred Ensembles of the Hoysalas (UNESCO Ref. 1670) alongside Hoysaleswara Temple at Halebidu and Shravanabelagola.",
     "monumentAttribution": "UNESCO World Heritage Centre (Ref. 1670) & ASI",
-    "galleryImages": ["belur-hoysala", "halebidu-temple", "shravanabelagola"],
+    "galleryImages": [
+      "belur-hoysala",
+      "halebidu-temple",
+      "shravanabelagola"
+    ],
     "description": "Heartland of the Hoysala Empire, housing the UNESCO-inscribed chloritic schist sanctuaries of Belur and Halebidu.",
     "history": "Initiated in the 12th century CE under King Vishnuvardhana at Belur and Dorasamudra (Halebidu), Hoysala temple workshops created signed soapstone sculptures on stellate plinths.",
-    "festivals": ["Hoysala Mahotsava"],
-    "arts": ["Hoysala Chloritic Schist Sculpture"],
-    "cuisine": ["Hassan Malnad & Plains Traditional Fare"],
-    "traditions": ["Signed Guild Sculptor Epigraphs"],
+    "festivals": [
+      "Hoysala Mahotsava"
+    ],
+    "arts": [
+      "Hoysala Chloritic Schist Sculpture"
+    ],
+    "cuisine": [
+      "Hassan Malnad & Plains Traditional Fare"
+    ],
+    "traditions": [
+      "Signed Guild Sculptor Epigraphs"
+    ],
     "heritageSites": [
       "Chennakesava Temple, Belur (UNESCO Ref. 1670, 2023)",
       "Hoysaleswara Temple, Halebidu (UNESCO Ref. 1670, 2023)",
       "Shravanabelagola Gommateshwara Monolith"
     ],
-    "images": ["belur-hoysala", "halebidu-temple", "shravanabelagola"],
+    "images": [
+      "belur-hoysala",
+      "halebidu-temple",
+      "shravanabelagola"
+    ],
     "sources": [
       {
         "title": "Sacred Ensembles of the Hoysalas (Ref. 1670)",
         "organization": "UNESCO World Heritage Centre",
         "url": "https://whc.unesco.org/en/list/1670/"
       }
-    ]
+    ],
+    "geoBoundaryNote": "Located in south-central Karnataka within the Mysuru division, bridging the Western Ghats Malnad highlands and the Old Mysore maidan plains."
   },
   {
     "id": "haveri",
     "name": "Haveri",
     "region": "Northern Karnataka",
     "division": "Belagavi",
-    "documented": false,
+    "documented": true,
     "monumentName": "Galageshwara Temple, Galaganatha",
     "monumentLocation": "Galaganatha, Confluence of Tungabhadra & Varada",
     "monumentLat": 14.8193,
@@ -492,29 +809,53 @@
     "monumentDescription": "11th-century Kalyana Chalukyan sandstone temple marked by a distinctive pyramidal stepped shikhara towering along the Tungabhadra-Varada river confluence.",
     "culturalSignificance": "Celebrated for Chalukyan stepped-tower geometry and nearby Siddhesvara Temple and Kaginele literary heritage.",
     "monumentAttribution": "Archaeological Survey of India (ASI)",
-    "galleryImages": ["galaganatha-haveri"],
+    "galleryImages": [
+      "galaganatha-haveri"
+    ],
     "description": "Tungabhadra riverine district rich in Chalukyan temples at Galaganatha, Haveri, and Bankapura; detailed cultural entries are in progress.",
     "history": "Flourished along ancient river crossings under the Kalyana Chalukyas and later gave rise to Kanakadasa's bhakti poetry at Kaginele.",
-    "festivals": [],
-    "arts": [],
-    "cuisine": [],
-    "traditions": [],
-    "heritageSites": ["Galageshwara Temple, Galaganatha", "Siddhesvara Temple, Haveri", "Tarakeshwara Temple, Hangal"],
-    "images": ["galaganatha-haveri"],
+    "festivals": [
+      "Kanakadasa Jayanti & Kaginele Utsava",
+      "Mailaralingeshwara Annual Fair (Devaragudda)",
+      "Shishunala Sharif & Guru Govinda Bhatta Commemoration"
+    ],
+    "arts": [
+      "Tatvapada & Haridasa Devotional Folk Songs",
+      "Goravara Kunitha & Dollu Kunitha (Devaragudda)",
+      "Kalyana Chalukyan Pierced Stone Lattice Windows (Siddhesvara)"
+    ],
+    "cuisine": [
+      "Byadgi Chilli-Spiced Jolada Rotti & Ennegayi (Byadgi Chilli GI No. 129)",
+      "Haveri Kardant & Ellu Unde",
+      "Ragi & Jowar Harvest Plates"
+    ],
+    "traditions": [
+      "Devaragudda Karanika (Annual Prophetic Oracle Custom)",
+      "Syncretic Hindu–Sufi Literary Legacy of Shishunala Sharif"
+    ],
+    "heritageSites": [
+      "Galageshwara Temple, Galaganatha",
+      "Siddhesvara Temple, Haveri",
+      "Tarakeshwara Temple, Hangal"
+    ],
+    "images": [
+      "galaganatha-haveri"
+    ],
     "sources": [
       {
         "title": "Galageshwara Temple Protected Monument",
         "organization": "Archaeological Survey of India (ASI)",
         "url": "https://asi.nic.in/"
       }
-    ]
+    ],
+    "geoBoundaryNote": "Located in central-northern Karnataka within the Belagavi division, carved out of Dharwad in 1997 along the Varada and Tungabhadra river corridors."
   },
   {
     "id": "kalaburagi",
     "name": "Kalaburagi",
     "region": "Kalyana Karnataka",
     "division": "Kalaburagi",
-    "documented": false,
+    "documented": true,
     "monumentName": "Kalaburagi Fort & Jama Masjid",
     "monumentLocation": "Kalaburagi City",
     "monumentLat": 17.3364,
@@ -523,22 +864,46 @@
     "monumentDescription": "14th-century Bahmani stone fortress housing 15 watchtowers, a rare fully roofed 63-dome Jama Masjid (1367 CE), and the Bara Gazi cannon.",
     "culturalSignificance": "First capital of the Bahmani Sultanate (1347–1424 CE), showcasing early Deccan arched vaulting and Haft Gumbaz tombs.",
     "monumentAttribution": "Archaeological Survey of India (ASI)",
-    "galleryImages": ["gulbarga-fort"],
+    "galleryImages": [
+      "gulbarga-fort"
+    ],
     "description": "Historic Kalyana Karnataka center preserving Bahmani stone citadels, Sannati-adjacent Buddhist links, and Sufi heritage; full archive records pending.",
     "history": "Served as the founding Bahmani capital from 1347 CE before the court relocated north to Bidar.",
-    "festivals": [],
-    "arts": [],
-    "cuisine": [],
-    "traditions": [],
-    "heritageSites": ["Kalaburagi Fort", "Jama Masjid (1367 CE)", "Haft Gumbaz"],
-    "images": ["gulbarga-fort"],
+    "festivals": [
+      "Khwaja Bande Nawaz Annual Urs (Kalaburagi)",
+      "Sharana Basaveshwara Jatra & Rathotsava",
+      "Manyakheta Rashtrakuta Utsava"
+    ],
+    "arts": [
+      "Deccan Sufi Qawwali & Vachana Singing",
+      "Early Bahmani Vaulted Stone & Mortar Architecture",
+      "Satavahana Limestone Relief Sculpture (Sannati)"
+    ],
+    "cuisine": [
+      "Kalaburagi Tur Dal (GI App. No. 570) & Jolada Rotti",
+      "Tahari, Sheerkhurma & Khoya Sweets",
+      "Nalla & Ennegayi with Peanut Chutney"
+    ],
+    "traditions": [
+      "Syncretic Sufi & Veerashaiva Sharanaru Pilgrimage Traditions",
+      "Kavirajamarga Classical Kannada Literary Heritage"
+    ],
+    "heritageSites": [
+      "Kalaburagi Fort",
+      "Jama Masjid (1367 CE)",
+      "Haft Gumbaz"
+    ],
+    "images": [
+      "gulbarga-fort"
+    ],
     "sources": [
       {
         "title": "Kalaburagi Fort & Monument Profile",
         "organization": "Archaeological Survey of India (ASI)",
         "url": "https://asi.nic.in/"
       }
-    ]
+    ],
+    "geoBoundaryNote": "Situated in northeastern Kalyana Karnataka as the headquarters of the Kalaburagi division, spanning the Bhima and Krishna river basins."
   },
   {
     "id": "kodagu",
@@ -554,29 +919,49 @@
     "monumentDescription": "17th-century hilltop citadel built in mud by Muddu Raja and rebuilt in granite under Tipu Sultan and Lingarajendra Wadiyar II.",
     "culturalSignificance": "Anchors Kodagu's highland history alongside community-guarded Devarakadu sacred forest groves and Kodava harvest traditions.",
     "monumentAttribution": "Karnataka State Department of Archaeology & Forest Department",
-    "galleryImages": ["madikeri-fort", "malnad-groves"],
+    "galleryImages": [
+      "madikeri-fort",
+      "malnad-groves"
+    ],
     "description": "Highland Western Ghats district known for community-guarded Devarakadu sacred forest groves, Kodava cultural customs, and headwater conservation.",
     "history": "Home to ancestral Kodava communities and hundreds of sacred Devarakadu forest patches protected through village taboos and Forest Department co-management.",
-    "festivals": ["Puttari (Harvest Festival)", "Kailpodh"],
-    "arts": ["Kodava Folk Songs & Bolakaat"],
-    "cuisine": ["Kodava Akki Otti & Bamboo Shoot Preparations"],
-    "traditions": ["Devarakadu Sacred Forest Groves"],
-    "heritageSites": ["Madikeri Fort", "Omkareshwara Temple", "Talacauvery"],
-    "images": ["madikeri-fort", "malnad-groves"],
+    "festivals": [
+      "Puttari (Harvest Festival)",
+      "Kailpodh"
+    ],
+    "arts": [
+      "Kodava Folk Songs & Bolakaat"
+    ],
+    "cuisine": [
+      "Kodava Akki Otti & Bamboo Shoot Preparations"
+    ],
+    "traditions": [
+      "Devarakadu Sacred Forest Groves"
+    ],
+    "heritageSites": [
+      "Madikeri Fort",
+      "Omkareshwara Temple",
+      "Talacauvery"
+    ],
+    "images": [
+      "madikeri-fort",
+      "malnad-groves"
+    ],
     "sources": [
       {
         "title": "Sacred Groves (Devarakadus) of Kodagu",
         "organization": "Karnataka Forest Department",
         "url": "https://aranya.gov.in/"
       }
-    ]
+    ],
+    "geoBoundaryNote": "Highland Western Ghats district in southwestern Karnataka within the Mysuru division, bordering Kerala and forming the headwaters of the Kaveri river."
   },
   {
     "id": "kolar",
     "name": "Kolar",
     "region": "Southern Karnataka",
     "division": "Bengaluru",
-    "documented": false,
+    "documented": true,
     "monumentName": "Someshwara & Kolaramma Temples",
     "monumentLocation": "Kolar Historic Core",
     "monumentLat": 13.1374,
@@ -585,29 +970,53 @@
     "monumentDescription": "Granite Vijayanagara-period Someshwara complex famed for its ornate kalyana mandapa and sculpted dravidian gopura beside 11th-century Chola inscriptions.",
     "culturalSignificance": "Preserves rare early Western Ganga and Chola-period stone reliefs alongside Antargange and Kurudumale.",
     "monumentAttribution": "Archaeological Survey of India (ASI)",
-    "galleryImages": ["kolaramma-temple"],
+    "galleryImages": [
+      "kolaramma-temple"
+    ],
     "description": "Ancient Eastern Maidan district known as Kuvalalapura under the Western Gangas; full cultural dossiers are currently under compilation.",
     "history": "Served as an early capital of the Western Ganga dynasty before Chola and Vijayanagara temple expansions.",
-    "festivals": [],
-    "arts": [],
-    "cuisine": [],
-    "traditions": [],
-    "heritageSites": ["Someshwara Temple, Kolar", "Kolaramma Temple", "Kurudumale Ganesha Temple"],
-    "images": ["kolaramma-temple"],
+    "festivals": [
+      "Kolaramma Devi Annual Jatra",
+      "Avani Ramalingeshwara Maha Shivaratri Fair",
+      "Antargange Deepavali & Hill Pilgrimage"
+    ],
+    "arts": [
+      "Chola & Western Ganga Granite Epigraphy and Reliefs",
+      "Janapada Bayalata & Kamsale Traditions",
+      "Malur Terracotta & Rural Pottery"
+    ],
+    "cuisine": [
+      "Ragi Mudde with Avarekalu & Horse Gram Bassaru",
+      "Kolar Mango Varieties (Srinivaspur)",
+      "Akki Rotti & Tamarind Chitranna"
+    ],
+    "traditions": [
+      "Inscribed Scorpion & Votive Offerings at Kolaramma",
+      "Ancient Interconnected Kolar Kere Tank Irrigation"
+    ],
+    "heritageSites": [
+      "Someshwara Temple, Kolar",
+      "Kolaramma Temple",
+      "Kurudumale Ganesha Temple"
+    ],
+    "images": [
+      "kolaramma-temple"
+    ],
     "sources": [
       {
         "title": "Someshwara & Kolaramma Temples",
         "organization": "Archaeological Survey of India (ASI)",
         "url": "https://asi.nic.in/"
       }
-    ]
+    ],
+    "geoBoundaryNote": "Southeastern border district in the Bengaluru division, sharing boundaries with Andhra Pradesh and Tamil Nadu on the eastern Deccan plateau."
   },
   {
     "id": "koppal",
     "name": "Koppal",
     "region": "Kalyana Karnataka",
     "division": "Kalaburagi",
-    "documented": false,
+    "documented": true,
     "monumentName": "Mahadeva Temple, Itagi",
     "monumentLocation": "Itagi, Kuknur Taluk",
     "monumentLat": 15.334,
@@ -616,29 +1025,53 @@
     "monumentDescription": "1112 CE Kalyana Chalukyan soapstone sanctuary lauded in contemporary epigraphs as 'Devalaya Chakravarti' (Emperor among Temples).",
     "culturalSignificance": "Monumental zenith of 12th-century Chalukyan carved ceilings and 68-pillar open mandapa near Ashokan rock edicts at Koppal.",
     "monumentAttribution": "Archaeological Survey of India (ASI)",
-    "galleryImages": ["itagi-mahadeva"],
+    "galleryImages": [
+      "itagi-mahadeva"
+    ],
     "description": "Tungabhadra-Anegundi heartland preserving Ashokan edicts, Koppal Fort, and the 1112 CE Mahadeva Temple at Itagi; full records in preparation.",
     "history": "Celebrated across Mauryan, Rashtrakuta, Kalyana Chalukya, and early Vijayanagara (Anegundi) history.",
-    "festivals": [],
-    "arts": [],
-    "cuisine": [],
-    "traditions": [],
-    "heritageSites": ["Mahadeva Temple, Itagi", "Anegundi Heritage Settlement", "Koppal Fort & Ashokan Edicts"],
-    "images": ["itagi-mahadeva"],
+    "festivals": [
+      "Gavisiddheshwara Jatra (Koppal, January)",
+      "Anegundi Utsava",
+      "Huligemma Devi Annual Fair (Munirabad)"
+    ],
+    "arts": [
+      "Kinhal (Kinnal) Craft Painted Woodwork (GI App. No. 212, 2011)",
+      "Kalyana Chalukyan Ceiling & Pillar Carving (Itagi)",
+      "Anegundi Banana-Fiber & Folk Craft Cooperatives"
+    ],
+    "cuisine": [
+      "Jolada Rotti, Shenga Chutney & Karadantu",
+      "Tungabhadra Basin Rice & Lentil Meals",
+      "Sajjaka & Bella Obbattu"
+    ],
+    "traditions": [
+      "Kinhal Chitragara Family Wood & Tamarind-Seed Paste Craft",
+      "Gavisiddheshwara Community Anna Dasoha Tradition"
+    ],
+    "heritageSites": [
+      "Mahadeva Temple, Itagi",
+      "Anegundi Heritage Settlement",
+      "Koppal Fort & Ashokan Edicts"
+    ],
+    "images": [
+      "itagi-mahadeva"
+    ],
     "sources": [
       {
         "title": "Mahadeva Temple at Itagi Monument Record",
         "organization": "Archaeological Survey of India (ASI)",
         "url": "https://asi.nic.in/"
       }
-    ]
+    ],
+    "geoBoundaryNote": "Located in northeastern Karnataka within the Kalaburagi division, carved out of Raichur in 1997 along the northern bank of the Tungabhadra river."
   },
   {
     "id": "mandya",
     "name": "Mandya",
     "region": "Southern Karnataka",
     "division": "Mysuru",
-    "documented": false,
+    "documented": true,
     "monumentName": "Daria Daulat Bagh & Srirangapatna",
     "monumentLocation": "Srirangapatna River Island, Kaveri",
     "monumentLat": 12.4259,
@@ -647,22 +1080,46 @@
     "monumentDescription": "1784 CE teakwood garden palace adorned with vivid battle and court murals within the historic Kaveri island citadel of Srirangapatna.",
     "culturalSignificance": "Unites 9th-century Ranganathaswamy temple heritage with 18th-century Mysore court murals and river island fortifications.",
     "monumentAttribution": "Archaeological Survey of India (ASI)",
-    "galleryImages": ["srirangapatna-fort"],
+    "galleryImages": [
+      "srirangapatna-fort"
+    ],
     "description": "Fertile Kaveri basin district anchored by the historic island capital of Srirangapatna and Hoysala temples at Kikkeri and Hosaholalu.",
     "history": "Srirangapatna served as provincial seat under Vijayanagara and royal capital of Mysuru prior to 1799 CE.",
-    "festivals": [],
-    "arts": [],
-    "cuisine": [],
-    "traditions": [],
-    "heritageSites": ["Daria Daulat Bagh", "Srirangapatna Fort", "Sri Ranganathaswamy Temple"],
-    "images": ["srirangapatna-fort"],
+    "festivals": [
+      "Vairamudi Brahmotsava at Melukote (March–April)",
+      "Srirangapatna Dasara",
+      "Kaveri Cauvery River Worship & Makara Sankranthi"
+    ],
+    "arts": [
+      "Daria Daulat Wall Murals & Indo-Islamic Woodwork",
+      "Melukote Traditional Handloom Dhotis & Silk",
+      "Hoysala Soapstone Sculpture (Hosaholalu, Kikkeri, Basaralu)"
+    ],
+    "cuisine": [
+      "Melukote Puliyogare & Sakkare Pongal",
+      "Ragi Mudde with Nati-style or Veg Saaru",
+      "Mandya Jaggery (Organic Sugarcane Bella) & Maddur Vada"
+    ],
+    "traditions": [
+      "Vairamudi Diamond Crown Procession at Melukote",
+      "Kaveri River Basin Paddy & Sugarcane Agrarian Heritage"
+    ],
+    "heritageSites": [
+      "Daria Daulat Bagh",
+      "Srirangapatna Fort",
+      "Sri Ranganathaswamy Temple"
+    ],
+    "images": [
+      "srirangapatna-fort"
+    ],
     "sources": [
       {
         "title": "Daria Daulat Bagh & Srirangapatna Heritage",
         "organization": "Archaeological Survey of India (ASI)",
         "url": "https://asi.nic.in/"
       }
-    ]
+    ],
+    "geoBoundaryNote": "Situated in the Kaveri river basin of Old Mysore within the Mysuru division, positioned between Bengaluru and Mysuru."
   },
   {
     "id": "mysuru",
@@ -678,22 +1135,38 @@
     "monumentDescription": "Indo-Saracenic royal residence rebuilt between 1897 and 1912 CE under the Wadiyar dynasty, blending Rajput domes, stained glass, and carved rosewood halls.",
     "culturalSignificance": "Focal stage for Karnataka's Nada Habba Mysuru Dasara, Mysore Traditional Paintings (GI No. 32), and KSIC Mysore Silk (GI No. 22).",
     "monumentAttribution": "Mysore Palace Board & Karnataka State Tourism (KSTDC)",
-    "galleryImages": ["mysore-palace", "mysore-painting", "dollu-kunitha"],
+    "galleryImages": [
+      "mysore-palace",
+      "mysore-painting",
+      "dollu-kunitha"
+    ],
     "description": "Cultural capital of southern Karnataka, anchored by Amba Vilas Palace, Nada Habba Mysuru Dasara, Mysore Traditional Paintings, and KSIC Mysore Silk.",
     "history": "Under the Wadiyar dynasty, Mysuru developed a renowned synthesis of Indo-Saracenic architecture, classical music, gold-gilded gesso painting, and pure mulberry silk weaving.",
-    "festivals": ["Mysuru Dasara & Jambu Savari (Nada Habba)"],
+    "festivals": [
+      "Mysuru Dasara & Jambu Savari (Nada Habba)"
+    ],
     "arts": [
       "Mysore Traditional Paintings (GI App. No. 32, 2006)",
       "Dollu Kunitha & Folk Processional Arts"
     ],
-    "cuisine": ["Mysore Pak (Traditional Gram Flour Confection)"],
-    "traditions": ["Mysore Silk Weaving (GI App. No. 22, 2005)", "Wadiyar Court Music Patronage"],
+    "cuisine": [
+      "Mysore Pak (Traditional Gram Flour Confection)"
+    ],
+    "traditions": [
+      "Mysore Silk Weaving (GI App. No. 22, 2005)",
+      "Wadiyar Court Music Patronage"
+    ],
     "heritageSites": [
       "Amba Vilas (Mysore Palace)",
       "Keshava Temple, Somnathapura (UNESCO Ref. 1670, 2023)",
       "Chamundi Hill Heritage Steps"
     ],
-    "images": ["mysore-palace", "mysore-painting", "dollu-kunitha", "karnataka-crafts"],
+    "images": [
+      "mysore-palace",
+      "mysore-painting",
+      "dollu-kunitha",
+      "karnataka-crafts"
+    ],
     "sources": [
       {
         "title": "Mysuru Heritage & Dasara Official Guide",
@@ -705,14 +1178,15 @@
         "organization": "IP India, Government of India",
         "url": "https://ipindia.gov.in/gi.htm"
       }
-    ]
+    ],
+    "geoBoundaryNote": "Historic cultural district of Old Mysore in southern Karnataka, serving as headquarters of the Mysuru division along the Kaveri and Kabini basins."
   },
   {
     "id": "raichur",
     "name": "Raichur",
     "region": "Kalyana Karnataka",
     "division": "Kalaburagi",
-    "documented": false,
+    "documented": true,
     "monumentName": "Raichur Fort",
     "monumentLocation": "Raichur Doab Hilltop",
     "monumentLat": 16.2076,
@@ -721,22 +1195,46 @@
     "monumentDescription": "1294 CE Kakatiya-built hill fortress erected by Gore Gangaya Reddivaru, notable for its cyclopean dry-stone ramparts and a monumental 12-meter inscribed monolith.",
     "culturalSignificance": "Key strategic monument of the Krishna–Tungabhadra Raichur Doab alongside Maski's Ashokan inscription.",
     "monumentAttribution": "Karnataka State Department of Archaeology, Museums and Heritage",
-    "galleryImages": ["raichur-fort"],
+    "galleryImages": [
+      "raichur-fort"
+    ],
     "description": "Historic Krishna–Tungabhadra Doab district famous for Raichur Fort and the Maski Ashokan edict; detailed cultural records are currently in compilation.",
     "history": "The Maski edict here famously recorded Emperor Ashoka's personal name ('Devanampriya Ashoka'), while Raichur Fort changed hands between Kakatiyas, Bahmanis, and Vijayanagara.",
-    "festivals": [],
-    "arts": [],
-    "cuisine": [],
-    "traditions": [],
-    "heritageSites": ["Raichur Fort", "Maski Ashokan Edict Site", "Mudgal Fort"],
-    "images": ["raichur-fort"],
+    "festivals": [
+      "Raichur Eduru Basavanna & Ekadashi Utsava",
+      "Mantralaya-adjacent Tungabhadra Haridasa Aradhana",
+      "Amba Bhavani Fair (Kallur)"
+    ],
+    "arts": [
+      "Haridasa Dasa Sahitya Singing (Vijayadasa & Jagannathadasa)",
+      "Cyclopean Kakatiya–Bahmani Fort Masonry",
+      "Maski & Piklihal Prehistoric Archaeological Heritage"
+    ],
+    "cuisine": [
+      "Jolada Rotti, Sajje Rotti & Shengadani Chutney",
+      "Sona Masuri Rice Basin Dishes",
+      "Kemp Chutney & Bele Holige"
+    ],
+    "traditions": [
+      "Dasa Sahitya Bhajana & Tamboori Oral Tradition",
+      "Krishna–Tungabhadra Doab Tank Irrigation Heritage"
+    ],
+    "heritageSites": [
+      "Raichur Fort",
+      "Maski Ashokan Edict Site",
+      "Mudgal Fort"
+    ],
+    "images": [
+      "raichur-fort"
+    ],
     "sources": [
       {
         "title": "Raichur & Maski Archaeological Overview",
         "organization": "Karnataka State Tourism Development Corporation (KSTDC)",
         "url": "https://www.karnatakatourism.org/"
       }
-    ]
+    ],
+    "geoBoundaryNote": "Situated in northeastern Karnataka within the Kalaburagi division across the historic Raichur Doab between the Krishna and Tungabhadra rivers."
   },
   {
     "id": "ramanagara",
@@ -752,29 +1250,52 @@
     "monumentDescription": "Granite hill sanctuary crowned by medieval stone mandapas and steps rising above the historic Channapatna artisan corridor.",
     "culturalSignificance": "Links monumental granite hill-shrines with Channapatna ('Gombegala Ooru'), internationally protected under GI No. 23 for botanical lac-finished wooden toys.",
     "monumentAttribution": "Karnataka State Tourism (KSTDC) & IP India GI Registry",
-    "galleryImages": ["ramadevara-betta", "karnataka-crafts"],
+    "galleryImages": [
+      "ramadevara-betta",
+      "karnataka-crafts"
+    ],
     "description": "Home to Channapatna ('Gombegala Ooru'), internationally recognized for botanical lac-finished wooden toys protected under Geographical Indication status.",
     "history": "Historical craft patronage dates back over two centuries to Tipu Sultan, who invited Persian artisans to train local lathe-turners working with Wrightia tinctoria timber.",
-    "festivals": [],
-    "arts": ["Channapatna Wooden Toys & Dolls (GI App. No. 23, 2006)"],
-    "cuisine": [],
-    "traditions": ["Botanical Lacquer & Ivory-Wood Turning Guilds"],
-    "heritageSites": ["Ramadevara Betta & Heritage Steps", "Channapatna Craft Clusters", "Janapada Loka"],
-    "images": ["ramadevara-betta", "karnataka-crafts"],
+    "festivals": [
+      "Janapada Loka Lokotsava (Annual Folk Arts Festival)",
+      "Kengal Anjaneya & Savandurga Narasimhaswamy Jatra",
+      "Rameshwara Temple Fair, Magadi"
+    ],
+    "arts": [
+      "Channapatna Wooden Toys & Dolls (GI App. No. 23, 2006)"
+    ],
+    "cuisine": [
+      "Ragi Mudde with Bassaru & Avarekalu",
+      "Bidadi Thatte Idli (Plate-Sized Steamed Rice Cakes)",
+      "Jaggery & Coconut Holige"
+    ],
+    "traditions": [
+      "Botanical Lacquer & Ivory-Wood Turning Guilds"
+    ],
+    "heritageSites": [
+      "Ramadevara Betta & Heritage Steps",
+      "Channapatna Craft Clusters",
+      "Janapada Loka"
+    ],
+    "images": [
+      "ramadevara-betta",
+      "karnataka-crafts"
+    ],
     "sources": [
       {
         "title": "Geographical Indications Registry — Application No. 23 (Channapatna Toys & Dolls)",
         "organization": "IP India, Government of India",
         "url": "https://ipindia.gov.in/gi.htm"
       }
-    ]
+    ],
+    "geoBoundaryNote": "Located immediately southwest of Bengaluru in the Bengaluru division, carved out of Bengaluru Rural in 2007 amid granite hillocks of the Arkavathi valley."
   },
   {
     "id": "shivamogga",
     "name": "Shivamogga",
     "region": "Malnad & Western Ghats",
     "division": "Bengaluru",
-    "documented": false,
+    "documented": true,
     "monumentName": "Aghoreshwara Temple, Ikkeri",
     "monumentLocation": "Ikkeri, Sagara Taluk",
     "monumentLat": 14.1867,
@@ -783,29 +1304,53 @@
     "monumentDescription": "16th-century granite sanctuary built by the Keladi Nayakas, uniting Vijayanagara mandapas with coastal sloping eaves and a Nandi pavilion.",
     "culturalSignificance": "Testament to the Keladi Nayaka kingdom alongside Keladi Rameshwara Temple, Kavaledurga Fort, and Balligavi.",
     "monumentAttribution": "Archaeological Survey of India (ASI)",
-    "galleryImages": ["ikkeri-temple"],
+    "galleryImages": [
+      "ikkeri-temple"
+    ],
     "description": "Malnad gateway housing the Keladi Nayaka monuments of Ikkeri and Kavaledurga alongside Balligavi and Kudali; full archival entries pending.",
     "history": "Ruled successively by Kadambas, Chalukyas, Hoysalas, and the Keladi Nayakas whose 16th-century capital stood at Ikkeri and Bidanur.",
-    "festivals": [],
-    "arts": [],
-    "cuisine": [],
-    "traditions": [],
-    "heritageSites": ["Aghoreshwara Temple, Ikkeri", "Keladi Rameshwara Temple", "Kedarashwara Temple, Balligavi"],
-    "images": ["ikkeri-temple"],
+    "festivals": [
+      "Keladi & Ikkeri Shivaratri Utsava",
+      "Ninasam Culture Course (Heggodu, October)",
+      "Marikamba Fair (Sagara)"
+    ],
+    "arts": [
+      "Sorab & Sagara Sandalwood Carving",
+      "Chittara Folk Wall & Threshold Painting (Sagara Women's Art)",
+      "Ninasam Theatre & Malnad Yakshagana Traditions"
+    ],
+    "cuisine": [
+      "Malnad Akki Rotti, Halasina (Jackfruit) Kadubu & Thambuli",
+      "Midigayi Uppinakayi (Tender Mango Pickle) & Kashaya",
+      "Todadevu (Clay-Pot Wafer) & Kayi Holige"
+    ],
+    "traditions": [
+      "Chittara Rice-Paste Geometric Threshold Art",
+      "Hase & Malnad Monsoon Forest Festival Customs"
+    ],
+    "heritageSites": [
+      "Aghoreshwara Temple, Ikkeri",
+      "Keladi Rameshwara Temple",
+      "Kedarashwara Temple, Balligavi"
+    ],
+    "images": [
+      "ikkeri-temple"
+    ],
     "sources": [
       {
         "title": "Aghoreshwara Temple, Ikkeri Monument Record",
         "organization": "Archaeological Survey of India (ASI)",
         "url": "https://asi.nic.in/"
       }
-    ]
+    ],
+    "geoBoundaryNote": "Malnad gateway district in central-western Karnataka within the Bengaluru division, drained by the Tunga, Bhadra, and Sharavathi rivers."
   },
   {
     "id": "tumakuru",
     "name": "Tumakuru",
     "region": "Central Karnataka",
     "division": "Bengaluru",
-    "documented": false,
+    "documented": true,
     "monumentName": "Madhugiri Fort (Monolithic Hill Citadel)",
     "monumentLocation": "Madhugiri, Tumakuru",
     "monumentLat": 13.6581,
@@ -814,22 +1359,46 @@
     "monumentDescription": "17th-century hilltop fortification rising up Asia's second-largest monolithic rock dome, engineered with multi-gate stone ramparts and granaries.",
     "culturalSignificance": "Dramatic fusion of Deccan hill-fort masonry, water cistern engineering, and nearby Hoysala temples at Aralaguppe.",
     "monumentAttribution": "Archaeological Survey of India (ASI)",
-    "galleryImages": ["madhugiri-fort"],
+    "galleryImages": [
+      "madhugiri-fort"
+    ],
     "description": "Plains and hill-fort district crowned by Madhugiri monolith, Devarayanadurga, and 9th-century Nolamba temples; full records are under review.",
     "history": "Originally fortified by Raja Hira Gowda of the Madhugiri chieftains and later strengthened by Hyder Ali.",
-    "festivals": [],
-    "arts": [],
-    "cuisine": [],
-    "traditions": [],
-    "heritageSites": ["Madhugiri Fort", "Channakeshava Temple, Aralaguppe", "Devarayanadurga"],
-    "images": ["madhugiri-fort"],
+    "festivals": [
+      "Devarayanadurga Car Festival (Narasimha Jatra)",
+      "Siddaganga Matha Shivaratri & Agricultural Fair",
+      "Yediyur Siddhalingeshwara Rathotsava"
+    ],
+    "arts": [
+      "Kamsale & Veeragase Folk Ensembles",
+      "Nolamba & Hoysala Stone Sculpture (Aralaguppe)",
+      "Tiptur Coconut-Coir & Rural Wool Weaving (Kambali)"
+    ],
+    "cuisine": [
+      "Ragi Mudde with Avarekalu Saaru & Bassaru",
+      "Tumakuru Tatte Idli & Pavagada Groundnut Snacks",
+      "Tiptur Coconut Payasa & Kayi Holige"
+    ],
+    "traditions": [
+      "Siddaganga Trividha Dasoha (Food, Shelter & Education Tradition)",
+      "Sira & Madhugiri Hilltop Rainwater Cistern Engineering"
+    ],
+    "heritageSites": [
+      "Madhugiri Fort",
+      "Channakeshava Temple, Aralaguppe",
+      "Devarayanadurga"
+    ],
+    "images": [
+      "madhugiri-fort"
+    ],
     "sources": [
       {
         "title": "Madhugiri Fort Heritage Profile",
         "organization": "Karnataka State Tourism Development Corporation (KSTDC)",
         "url": "https://www.karnatakatourism.org/"
       }
-    ]
+    ],
+    "geoBoundaryNote": "Located in south-central Karnataka within the Bengaluru division, extending across granite hill ranges and dryland plains bordering Andhra Pradesh."
   },
   {
     "id": "udupi",
@@ -845,29 +1414,48 @@
     "monumentDescription": "13th-century coastal monastery complex founded by Madhvacharya featuring tiled coastal roofs, the Madhwa Sarovara tank, and Kanakana Kindi.",
     "culturalSignificance": "Center of Dvaita philosophy, the biennial Paryaya festival, Badaguthittu Yakshagana theatre, and Udupi's temple culinary lineage.",
     "monumentAttribution": "Karnataka State Tourism (KSTDC) & Sangeet Natak Akademi",
-    "galleryImages": ["udupi-matha", "yakshagana"],
+    "galleryImages": [
+      "udupi-matha",
+      "yakshagana"
+    ],
     "description": "Coastal cultural and culinary hub celebrated for Badaguthittu Yakshagana theatre, Sri Krishna Matha heritage, and vegetarian Udupi culinary traditions.",
     "history": "Evolved as a prominent center of Dvaita philosophy, classical Yakshagana prasanga traditions, and coastal temple cuisine.",
-    "festivals": ["Paryaya Festival (Biennial)"],
-    "arts": ["Yakshagana Dance-Drama (Sangeet Natak Akademi Recognized)"],
-    "cuisine": ["Udupi Temple & Vegetarian Culinary Tradition"],
-    "traditions": ["All-Night Prasanga Performance Traditions"],
-    "heritageSites": ["Udupi Sri Krishna Matha", "Barkur Heritage Ruins", "Kollur Mookambika Temple"],
-    "images": ["udupi-matha", "yakshagana"],
+    "festivals": [
+      "Paryaya Festival (Biennial)"
+    ],
+    "arts": [
+      "Yakshagana Dance-Drama (Sangeet Natak Akademi Recognized)"
+    ],
+    "cuisine": [
+      "Udupi Temple & Vegetarian Culinary Tradition"
+    ],
+    "traditions": [
+      "All-Night Prasanga Performance Traditions"
+    ],
+    "heritageSites": [
+      "Udupi Sri Krishna Matha",
+      "Barkur Heritage Ruins",
+      "Kollur Mookambika Temple"
+    ],
+    "images": [
+      "udupi-matha",
+      "yakshagana"
+    ],
     "sources": [
       {
         "title": "Traditional Performing Arts Inventory — Yakshagana",
         "organization": "Sangeet Natak Akademi, New Delhi",
         "url": "https://sangeetnatak.gov.in/"
       }
-    ]
+    ],
+    "geoBoundaryNote": "Coastal district in southwestern Karnataka within the Mysuru division, carved out of Dakshina Kannada in 1997 between the Arabian Sea and Western Ghats."
   },
   {
     "id": "uttara-kannada",
     "name": "Uttara Kannada",
     "region": "Malnad & Western Ghats",
     "division": "Belagavi",
-    "documented": false,
+    "documented": true,
     "monumentName": "Murudeshwar Temple & Raja Gopura",
     "monumentLocation": "Kanduka Hill, Arabian Sea Coast",
     "monumentLat": 14.0942,
@@ -876,22 +1464,48 @@
     "monumentDescription": "Coastal sanctuary perched on Kanduka headland surrounded on three sides by the Arabian Sea, crowned by its monumental 20-storey Raja Gopura.",
     "culturalSignificance": "Anchors Uttara Kannada's coastal-ghat heritage alongside Kadamba-era Banavasi, Mirjan Fort, and Devarakadu sacred groves.",
     "monumentAttribution": "Karnataka State Tourism Development Corporation (KSTDC)",
-    "galleryImages": ["murudeshwar-temple", "malnad-groves"],
+    "galleryImages": [
+      "murudeshwar-temple",
+      "malnad-groves"
+    ],
     "description": "Coastal and Sahyadri forest district linking Kanduka coastal shrines, Mirjan Fort, and Kadamba-capital Banavasi; full archival monographs pending.",
     "history": "Banavasi in Uttara Kannada served as the first native royal capital of Karnataka under the Kadamba dynasty in the 4th century CE.",
-    "festivals": [],
-    "arts": [],
-    "cuisine": [],
-    "traditions": [],
-    "heritageSites": ["Murudeshwar Temple", "Madhukeshwara Temple, Banavasi", "Mirjan Fort"],
-    "images": ["murudeshwar-temple", "malnad-groves"],
+    "festivals": [
+      "Kadambotsava at Banavasi",
+      "Gokarna Maha Shivaratri Rathotsava",
+      "Marikamba Jatra (Sirsi, Biennial)"
+    ],
+    "arts": [
+      "Gudigar Sandalwood & Ivory-Carving Traditions (Kumta & Honnavar)",
+      "Uttara Kannada Badaguthittu Yakshagana & Gumate Pang",
+      "Kaavi Mural Art (Red Laterite Lime Etchings on Temple Walls)"
+    ],
+    "cuisine": [
+      "Karwar Fish Curry, Neer Dosa & Appam",
+      "Halasina (Jackfruit) & Kokum Solkadi",
+      "Sirsi Toddy-Palm & Todadevu Confectionery"
+    ],
+    "traditions": [
+      "Kan (Sacred Rainforest Groves) & Myristica Swamp Conservation",
+      "Kaavi Etched Lime Plaster Temple Wall Decoration"
+    ],
+    "heritageSites": [
+      "Murudeshwar Temple",
+      "Madhukeshwara Temple, Banavasi",
+      "Mirjan Fort"
+    ],
+    "images": [
+      "murudeshwar-temple",
+      "malnad-groves"
+    ],
     "sources": [
       {
         "title": "Uttara Kannada Coastal & Kadamba Heritage",
         "organization": "Karnataka State Tourism Development Corporation (KSTDC)",
         "url": "https://www.karnatakatourism.org/"
       }
-    ]
+    ],
+    "geoBoundaryNote": "Located in northwestern Karnataka within the Belagavi division, stretching from the Karwar–Gokarna coast across the forested Western Ghats to Banavasi."
   },
   {
     "id": "vijayanagara",
@@ -908,19 +1522,33 @@
     "monumentDescription": "15th–16th century Vijayanagara granite masterpiece housing the iconic interlocking Stone Chariot and 56 musical monolithic pillars.",
     "culturalSignificance": "Heart of the UNESCO World Heritage Group of Monuments at Hampi (Ref. 241, 1986), exemplifying medieval Deccan urbanism and stonecraft.",
     "monumentAttribution": "UNESCO World Heritage Centre (Ref. 241) & ASI",
-    "galleryImages": ["hero-hampi"],
+    "galleryImages": [
+      "hero-hampi"
+    ],
     "description": "Karnataka's 31st district, encompassing the UNESCO World Heritage Group of Monuments at Hampi along the Tungabhadra River.",
     "history": "Hampi served as the capital of the Vijayanagara Empire (14th–16th centuries CE) and was inscribed by UNESCO in 1986 under Reference No. 241.",
-    "festivals": ["Hampi Utsav (Vijayanagara Festival)"],
-    "arts": ["Vijayanagara Stone Sculpture & Temple Music"],
-    "cuisine": [],
-    "traditions": ["Tungabhadra River Basin Temple Rituals"],
+    "festivals": [
+      "Hampi Utsav (Vijayanagara Festival)"
+    ],
+    "arts": [
+      "Vijayanagara Stone Sculpture & Temple Music"
+    ],
+    "cuisine": [
+      "Jolada Rotti, Shenga Chutney & Hampi Banana-Basin Fare",
+      "Mandakki Mirchi & Bele Holige",
+      "Hadagali Jasmine-Scented Traditional Offerings"
+    ],
+    "traditions": [
+      "Tungabhadra River Basin Temple Rituals"
+    ],
     "heritageSites": [
       "Group of Monuments at Hampi (UNESCO Ref. 241, 1986)",
       "Vijaya Vittala Temple & Stone Chariot",
       "Virupaksha Temple Complex"
     ],
-    "images": ["hero-hampi"],
+    "images": [
+      "hero-hampi"
+    ],
     "sources": [
       {
         "title": "Group of Monuments at Hampi (Ref. 241)",
@@ -934,7 +1562,7 @@
     "name": "Vijayapura",
     "region": "Northern Karnataka",
     "division": "Belagavi",
-    "documented": false,
+    "documented": true,
     "monumentName": "Gol Gumbaz (Mausoleum of Adil Shah)",
     "monumentLocation": "Vijayapura City",
     "monumentLat": 16.831,
@@ -943,29 +1571,53 @@
     "monumentDescription": "17th-century Adil Shahi mausoleum completed in 1656 CE, crowned by one of the world's largest unsupported masonry domes and an acoustic Whispering Gallery.",
     "culturalSignificance": "Pinnacle of Deccan Indo-Islamic structural engineering alongside Ibrahim Rauza, Bara Kaman, and Malik-e-Maidan.",
     "monumentAttribution": "Archaeological Survey of India (ASI)",
-    "galleryImages": ["gol-gumbaz"],
+    "galleryImages": [
+      "gol-gumbaz"
+    ],
     "description": "Deccan architectural capital of the Adil Shahi dynasty, centered around Gol Gumbaz and Ibrahim Rauza; full festival and craft monographs pending.",
     "history": "Built as the capital of the Bijapur Sultanate (1490–1686 CE), yielding landmark pendentive domes and basalt civic waterworks.",
-    "festivals": [],
-    "arts": [],
-    "cuisine": [],
-    "traditions": [],
-    "heritageSites": ["Gol Gumbaz", "Ibrahim Rauza", "Bara Kaman"],
-    "images": ["gol-gumbaz"],
+    "festivals": [
+      "Navaraspur Music & Heritage Festival (Torvi)",
+      "Basava Jayanti & Sangama Utsava (Kudala Sangama)",
+      "Siddheshwara Temple Sankranthi Jatra, Vijayapura"
+    ],
+    "arts": [
+      "Adil Shahi Intersecting-Arch Masonry & Stucco Work",
+      "Bijapur Miniature Painting & Deccani Calligraphy",
+      "Vachana Sahitya & Navaraspur Classical Music"
+    ],
+    "cuisine": [
+      "Jolada Rotti, Sajje Rotti & Khadak Rotti",
+      "Karjikai, Shenga Unde & Grape-Vineyard Products",
+      "Yennegayi & Pundi Soppu (Gongura Curry)"
+    ],
+    "traditions": [
+      "Historic Karez & Bawdi Stepwell Urban Water Network",
+      "Lingayat Vachana & Sharana Pilgrimage at Kudala Sangama"
+    ],
+    "heritageSites": [
+      "Gol Gumbaz",
+      "Ibrahim Rauza",
+      "Bara Kaman"
+    ],
+    "images": [
+      "gol-gumbaz"
+    ],
     "sources": [
       {
         "title": "Gol Gumbaz National Monument Profile",
         "organization": "Archaeological Survey of India (ASI)",
         "url": "https://asi.nic.in/"
       }
-    ]
+    ],
+    "geoBoundaryNote": "Located in northern Karnataka within the Belagavi division across the semi-arid Deccan plateau drained by the Krishna, Bhima, and Doni rivers."
   },
   {
     "id": "yadgir",
     "name": "Yadgir",
     "region": "Kalyana Karnataka",
     "division": "Kalaburagi",
-    "documented": false,
+    "documented": true,
     "monumentName": "Yadgir Fort & Granite Bastions",
     "monumentLocation": "Yadgir Monolithic Hill, Bhima Basin",
     "monumentLat": 16.7667,
@@ -974,21 +1626,45 @@
     "monumentDescription": "Hilltop fortress perched on a dramatic granite monolith overlooking the Bhima valley, preserving Adil Shahi and Vijayanagara masonry, bastions, and rock tanks.",
     "culturalSignificance": "Marks the Bhima–Krishna riverine corridor connecting Yadgir Fort, Shahpur Sleeping Buddha hills, and Shorapur heritage.",
     "monumentAttribution": "Karnataka State Department of Archaeology, Museums and Heritage",
-    "galleryImages": ["sannati-yadgir"],
+    "galleryImages": [
+      "sannati-yadgir"
+    ],
     "description": "Bhima river basin district formed in 2010, home to Yadgir Fort and Surpur historical heritage; full cultural archives are in preparation.",
     "history": "Shaped by Yadava, Bahmani, Adil Shahi, and Surpur Bedar Nayaka administrations.",
-    "festivals": [],
-    "arts": [],
-    "cuisine": [],
-    "traditions": [],
-    "heritageSites": ["Yadgir Fort", "Shahpur Sleeping Buddha Hill", "Wagingera Fort"],
-    "images": ["sannati-yadgir"],
+    "festivals": [
+      "Mailapur Mallayya Annual Fair (Makara Sankranthi)",
+      "Chintanalli Gavisiddheshwara Jatra",
+      "Surpur Venugopalaswamy Rathotsava"
+    ],
+    "arts": [
+      "Surpur Traditional Miniature Painting (Garu & Gold Leaf)",
+      "Bedar Nayaka & Bahmani Hilltop Granite Fortification",
+      "Chaudaki & Rivayat Folk Ballad Traditions"
+    ],
+    "cuisine": [
+      "Jolada Rotti & Sajje Rotti with Karad-Chutney",
+      "Bhima Basin Tur Dal & Pundi Palle",
+      "Sajjaka & Bella Holige"
+    ],
+    "traditions": [
+      "Mailapur Mallayya Shepherd Community Pilgrimage",
+      "Surpur Historical Memory of Raja Venkatappa Nayaka (1857)"
+    ],
+    "heritageSites": [
+      "Yadgir Fort",
+      "Shahpur Sleeping Buddha Hill",
+      "Wagingera Fort"
+    ],
+    "images": [
+      "sannati-yadgir"
+    ],
     "sources": [
       {
         "title": "Yadgir District Heritage Overview",
         "organization": "Karnataka State Tourism Development Corporation (KSTDC)",
         "url": "https://www.karnatakatourism.org/"
       }
-    ]
+    ],
+    "geoBoundaryNote": "Situated in northeastern Karnataka within the Kalaburagi division, carved out of Kalaburagi in 2010 along the Bhima and Krishna confluence corridor."
   }
 ]

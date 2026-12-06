@@ -1,4 +1,5 @@
 import { HeroSection } from '../components/home/HeroSection';
+import { DailyDiscoverySection } from '../components/home/DailyDiscoverySection';
 import { HomepageMapSection } from '../components/home/HomepageMapSection';
 import { IntroSection } from '../components/home/IntroSection';
 import { FeaturedCategories } from '../components/home/FeaturedCategories';
@@ -11,6 +12,7 @@ export function HomePage() {
   return (
     <>
       <HeroSection />
+      <DailyDiscoverySection />
       <HomepageMapSection />
       <IntroSection />
       <FeaturedCategories />

@@ -4,7 +4,16 @@ import path from 'node:path';
 import express from 'express';
 import multer from 'multer';
 import { getDb } from '../db.ts';
-import { type AuthenticatedRequest, requireRole } from '../security.ts';
+import {
+  type AuthenticatedRequest,
+  createRateLimitMiddleware,
+  getClientIp,
+  isSafeLocalMediaUrl,
+  logSecurityEvent,
+  rejectUnexpectedFields,
+  requireRole,
+  validateUploadedImageFile,
+} from '../security.ts';
 
 const uploadsDir = path.resolve(process.cwd(), 'public/uploads');
 fs.mkdirSync(uploadsDir, { recursive: true });
@@ -14,7 +23,7 @@ const storage = multer.diskStorage({
   filename: (_req, file, cb) => {
     const ext = path.extname(file.originalname).toLowerCase() || '.jpg';
     const safeExt = ['.jpg', '.jpeg', '.png', '.webp'].includes(ext) ? ext : '.jpg';
-    cb(null, `article-${Date.now()}-${crypto.randomBytes(4).toString('hex')}${safeExt}`);
+    cb(null, `article-${Date.now()}-${crypto.randomBytes(6).toString('hex')}${safeExt}`);
   },
 });
 
@@ -25,6 +34,14 @@ const upload = multer({
     const ok = /^image\/(jpeg|png|webp|jpg)$/i.test(file.mimetype);
     cb(null, ok);
   },
+});
+
+const uploadRateLimit = createRateLimitMiddleware({
+  prefix: 'journalist-upload',
+  maxAttempts: 20,
+  windowMs: 15 * 60 * 1000,
+  lockoutMs: 15 * 60 * 1000,
+  keyByUser: true,
 });
 
 function slugify(title: string): string {
@@ -48,15 +65,33 @@ journalistRouter.get('/articles', (req: AuthenticatedRequest, res) => {
   res.json({ articles: rows });
 });
 
-journalistRouter.post('/upload', upload.single('image'), (req, res) => {
+journalistRouter.post('/upload', uploadRateLimit, upload.single('image'), (req: AuthenticatedRequest, res) => {
   if (!req.file) {
     res.status(400).json({ error: 'Please select a valid JPG, PNG, or WEBP image (max 5 MB).' });
+    return;
+  }
+  const check = validateUploadedImageFile(req.file.path, req);
+  if (!check.valid) {
+    res.status(400).json({ error: check.error });
     return;
   }
   res.status(201).json({ url: `/uploads/${req.file.filename}` });
 });
 
 journalistRouter.post('/articles', (req: AuthenticatedRequest, res) => {
+  if (
+    rejectUnexpectedFields(req, res, [
+      'title',
+      'shortDescription',
+      'content',
+      'districtId',
+      'categorySlug',
+      'coverImageUrl',
+      'status',
+    ])
+  ) {
+    return;
+  }
   const body = req.body || {};
   const requestedStatus = String(body.status || 'DRAFT').toUpperCase();
 
@@ -67,9 +102,9 @@ journalistRouter.post('/articles', (req: AuthenticatedRequest, res) => {
     return;
   }
 
-  const title = String(body.title || '').trim();
-  const shortDescription = String(body.shortDescription || '').trim();
-  const content = String(body.content || '').trim();
+  const title = String(body.title || '').trim().slice(0, 180);
+  const shortDescription = String(body.shortDescription || '').trim().slice(0, 500);
+  const content = String(body.content || '').trim().slice(0, 20000);
   const districtId = String(body.districtId || '').trim();
   const categorySlug = String(body.categorySlug || '').trim();
   const coverImageUrl = String(body.coverImageUrl || '/images/hero-hampi.jpg').trim();
@@ -78,6 +113,10 @@ journalistRouter.post('/articles', (req: AuthenticatedRequest, res) => {
     res.status(400).json({
       error: 'Please provide an article title (5+ chars), short summary (15+ chars), and full article content (40+ chars).',
     });
+    return;
+  }
+  if (!isSafeLocalMediaUrl(coverImageUrl)) {
+    res.status(400).json({ error: 'Invalid article cover image path.' });
     return;
   }
   if (!districtId || !categorySlug) {
@@ -131,6 +170,19 @@ journalistRouter.post('/articles', (req: AuthenticatedRequest, res) => {
 });
 
 journalistRouter.put('/articles/:id', (req: AuthenticatedRequest, res) => {
+  if (
+    rejectUnexpectedFields(req, res, [
+      'title',
+      'shortDescription',
+      'content',
+      'districtId',
+      'categorySlug',
+      'coverImageUrl',
+      'status',
+    ])
+  ) {
+    return;
+  }
   const db = getDb();
   const existing = db.prepare('SELECT * FROM articles WHERE id = ?').get(req.params.id) as
     | Record<string, unknown>
@@ -141,6 +193,15 @@ journalistRouter.put('/articles/:id', (req: AuthenticatedRequest, res) => {
     return;
   }
   if (existing.author_id !== req.user!.id) {
+    logSecurityEvent({
+      eventType: 'IDOR_ARTICLE_EDIT_BLOCKED',
+      actorId: req.user!.id,
+      actorRole: req.user!.role,
+      ipAddress: getClientIp(req),
+      routePath: req.originalUrl,
+      outcome: 'BLOCKED',
+      detail: 'Journalist attempted to edit another author article',
+    });
     res.status(403).json({ error: 'You can only edit your own articles.' });
     return;
   }
@@ -156,15 +217,19 @@ journalistRouter.put('/articles/:id', (req: AuthenticatedRequest, res) => {
     return;
   }
 
-  const title = String(body.title ?? existing.title).trim();
-  const shortDescription = String(body.shortDescription ?? existing.short_description).trim();
-  const content = String(body.content ?? existing.content).trim();
+  const title = String(body.title ?? existing.title).trim().slice(0, 180);
+  const shortDescription = String(body.shortDescription ?? existing.short_description).trim().slice(0, 500);
+  const content = String(body.content ?? existing.content).trim().slice(0, 20000);
   const districtId = String(body.districtId ?? existing.district_id).trim();
   const categorySlug = String(body.categorySlug ?? existing.category_slug).trim();
   const coverImageUrl = String(body.coverImageUrl ?? existing.cover_image_url).trim();
 
   if (title.length < 5 || shortDescription.length < 15 || content.length < 40) {
     res.status(400).json({ error: 'Title, short description, and full content must meet minimum lengths.' });
+    return;
+  }
+  if (!isSafeLocalMediaUrl(coverImageUrl)) {
+    res.status(400).json({ error: 'Invalid article cover image path.' });
     return;
   }
 

@@ -1,12 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import L from 'leaflet';
 import {
   ArrowRight,
+  BookOpen,
   Bookmark,
+  Calendar,
   MapPin,
   RotateCcw,
+  Route,
   Search,
   X,
   AlertCircle,
@@ -16,12 +19,43 @@ import {
 } from 'lucide-react';
 import { createKarnatakaDistrictMap, normalizeDistrictId } from '../../lib/karnatakaMap';
 import type { DistrictRecord } from '../../hooks/useDistrictArchive';
+import { HISTORICAL_PERIODS } from '../../data/historicalTimeline';
+import { findStoryForDistrict } from '../../data/heritageStories';
 import { resolveHeritageImage } from '../../data/imageAssets';
 import { HeritageImage } from '../HeritageImage';
 import { PhotoCredit } from '../PhotoCredit';
+import { MarkAsVisitedButton } from '../passport/MarkAsVisitedButton';
 import { HERITAGE_EASE } from '../motion/MotionPrimitives';
 import { useI18n } from '../../i18n/I18nContext';
 import { useAuth } from '../../context/AuthContext';
+
+type MapHeritageCategory = 'all' | 'temples' | 'forts' | 'monuments' | 'archaeological' | 'cultural';
+
+const MAP_CATEGORY_OPTIONS: Array<{ id: MapHeritageCategory; label: string; dotColor: string }> = [
+  { id: 'all', label: 'All Sites', dotColor: '#C92332' },
+  { id: 'temples', label: 'Temples & Shrines', dotColor: '#D97706' },
+  { id: 'forts', label: 'Forts & Palaces', dotColor: '#941D2A' },
+  { id: 'monuments', label: 'Monuments', dotColor: '#C92332' },
+  { id: 'archaeological', label: 'Archaeological', dotColor: '#0F766E' },
+  { id: 'cultural', label: 'Cultural Hubs', dotColor: '#6D28D9' },
+];
+
+function classifyDistrictCategory(d: DistrictRecord): Exclude<MapHeritageCategory, 'all'> {
+  const hay = `${d.monumentName} ${d.monumentDescription} ${d.description}`.toLowerCase();
+  if (hay.includes('stupa') || hay.includes('sannati') || hay.includes('archaeological') || hay.includes('cave')) {
+    return 'archaeological';
+  }
+  if (hay.includes('fort') || hay.includes('palace') || hay.includes('mahal') || hay.includes('kote')) {
+    return 'forts';
+  }
+  if (hay.includes('temple') || hay.includes('matha') || hay.includes('shrine') || hay.includes('basadi') || hay.includes('gommateshwara')) {
+    return 'temples';
+  }
+  if (hay.includes('gumbaz') || hay.includes('chariot') || hay.includes('hampi') || hay.includes('pushkarani')) {
+    return 'monuments';
+  }
+  return 'cultural';
+}
 
 interface KarnatakaInteractiveMapProps {
   districts: DistrictRecord[];
@@ -35,6 +69,7 @@ export function KarnatakaInteractiveMap({
   variant = 'homepage',
 }: KarnatakaInteractiveMapProps) {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { t, translateDistrict, translateRegion } = useI18n();
   const { user, favoriteMonumentIds, toggleFavoriteMonument } = useAuth();
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
@@ -46,6 +81,38 @@ export function KarnatakaInteractiveMap({
   const [selectedDistrictId, setSelectedDistrictId] = useState<string | null>(initialDistrictId);
   const [searchQuery, setSearchQuery] = useState('');
   const [showSuggestions, setShowSuggestions] = useState(false);
+  const [categoryFilter, setCategoryFilter] = useState<MapHeritageCategory>('all');
+  const [periodFilter, setPeriodFilter] = useState<string>(() => searchParams.get('period') || 'all');
+
+  useEffect(() => {
+    const qp = searchParams.get('period');
+    if (qp) setPeriodFilter(qp);
+  }, [searchParams]);
+
+  const enrichedDistricts = useMemo(
+    () =>
+      districts.map((d) => ({
+        ...d,
+        __mapCategory: classifyDistrictCategory(d),
+      })),
+    [districts],
+  );
+
+  const filteredDistricts = useMemo(() => {
+    const activeEra =
+      periodFilter !== 'all'
+        ? HISTORICAL_PERIODS.find((p) => p.id === periodFilter) ?? null
+        : null;
+    return enrichedDistricts.filter((d) => {
+      if (categoryFilter !== 'all' && d.__mapCategory !== categoryFilter) {
+        return false;
+      }
+      if (activeEra && !activeEra.districtIds.includes(d.id)) {
+        return false;
+      }
+      return true;
+    });
+  }, [enrichedDistricts, categoryFilter, periodFilter]);
 
   const districtMap = useMemo(() => {
     const map = new Map<string, DistrictRecord>();
@@ -56,6 +123,11 @@ export function KarnatakaInteractiveMap({
   }, [districts]);
 
   const selectedDistrict = selectedDistrictId ? districtMap.get(selectedDistrictId) ?? null : null;
+  const selectedDistrictStory = selectedDistrict ? findStoryForDistrict(selectedDistrict.id) : undefined;
+  const selectedDistrictEra = useMemo(() => {
+    if (!selectedDistrict) return undefined;
+    return HISTORICAL_PERIODS.find((p) => p.districtIds.includes(selectedDistrict.id));
+  }, [selectedDistrict]);
 
   const searchSuggestions = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -142,10 +214,10 @@ export function KarnatakaInteractiveMap({
   }, [initialDistrictId]);
 
   useEffect(() => {
-    if (districts.length > 0) {
-      mapControllerRef.current?.setDistricts(districts);
+    if (mapControllerRef.current) {
+      mapControllerRef.current.setDistricts(filteredDistricts);
     }
-  }, [districts]);
+  }, [filteredDistricts]);
 
   const handleSelectDistrict = (districtId: string) => {
     setSelectedDistrictId(districtId);
@@ -163,6 +235,8 @@ export function KarnatakaInteractiveMap({
   const handleReset = () => {
     setSelectedDistrictId(null);
     setSearchQuery('');
+    setCategoryFilter('all');
+    setPeriodFilter('all');
     setShowSuggestions(false);
     mapControllerRef.current?.resetSelection();
   };
@@ -321,12 +395,63 @@ export function KarnatakaInteractiveMap({
           <button
             type="button"
             onClick={handleReset}
-            disabled={!selectedDistrictId && !searchQuery}
+            disabled={!selectedDistrictId && !searchQuery && categoryFilter === 'all' && periodFilter === 'all'}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] text-xs font-semibold border border-[#EADEC8] bg-[#FFFFFF] text-[#941D2A] hover:border-[#C92332] hover:bg-[#FFFDF7] disabled:opacity-45 disabled:cursor-not-allowed rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{t('map.resetMap')}</span>
           </button>
+        </div>
+      </div>
+
+      {/* Living Karnataka Map Filter Bar: Heritage Category + Historical Period */}
+      <div className="px-4 sm:px-5 py-3 border-b border-[#EADEC8] bg-[#FFFDF7] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {MAP_CATEGORY_OPTIONS.map((opt) => {
+            const active = categoryFilter === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => setCategoryFilter(opt.id)}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-md border transition-colors cursor-pointer whitespace-nowrap ${
+                  active
+                    ? 'bg-[#201C1B] text-[#F8C928] border-[#201C1B]'
+                    : 'bg-[#FFFFFF] text-[#292522] border-[#EADEC8] hover:border-[#C92332]'
+                }`}
+              >
+                <span
+                  className="w-2 h-2 rounded-full shrink-0"
+                  style={{ backgroundColor: opt.dotColor }}
+                  aria-hidden="true"
+                />
+                <span>{opt.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5">
+          <label htmlFor={`map-period-filter-${variant}`} className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#77716B]">
+            Historical Era:
+          </label>
+          <select
+            id={`map-period-filter-${variant}`}
+            value={periodFilter}
+            onChange={(e) => setPeriodFilter(e.target.value)}
+            className="px-2.5 py-1.5 text-xs bg-[#FFFFFF] border border-[#EADEC8] rounded-md text-[#292522] focus:outline-none focus:border-[#C92332]"
+          >
+            <option value="all">All Historical Periods (31 Districts)</option>
+            {HISTORICAL_PERIODS.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.title.en} ({p.yearRange})
+              </option>
+            ))}
+          </select>
+          <span className="text-xs text-[#77716B] tabular-nums whitespace-nowrap">
+            Showing <strong className="text-[#941D2A]">{filteredDistricts.length}</strong>{' '}
+            {filteredDistricts.length === 1 ? 'site' : 'sites'}
+          </span>
         </div>
       </div>
 
@@ -534,22 +659,64 @@ export function KarnatakaInteractiveMap({
                     </div>
                   )}
 
-                  {/* Primary Explore District Action */}
-                  <div className="pt-2 border-t border-[#EADEC8] flex flex-wrap items-center justify-between gap-3">
-                    <Link
-                      to={`/district/${selectedDistrict.id}`}
-                      className="hh-btn-interactive inline-flex items-center gap-2 px-5 py-2.5 min-h-[42px] text-xs font-semibold text-[#FFFFFF] bg-[#C92332] hover:bg-[#941D2A] rounded-md"
-                    >
-                      <span>{t('map.exploreDistrict')}</span>
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                    </Link>
+                  {/* Interconnected Actions: District Tree, Mark as Visited, Story Mode, Timeline, Trip Planner */}
+                  <div className="pt-3 border-t border-[#EADEC8] space-y-3">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Link
+                        to={`/district/${selectedDistrict.id}`}
+                        className="hh-btn-interactive inline-flex items-center gap-2 px-4 py-2 min-h-[38px] text-xs font-semibold text-[#FFFFFF] bg-[#C92332] hover:bg-[#941D2A] rounded-md whitespace-nowrap"
+                      >
+                        <span>Open District Tree</span>
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </Link>
 
-                    <Link
-                      to={`/culture?district=${encodeURIComponent(selectedDistrict.name)}`}
-                      className="editorial-link text-xs font-semibold text-[#941D2A]"
-                    >
-                      {t('map.culturalArchive')} →
-                    </Link>
+                      <MarkAsVisitedButton
+                        destinationKey={`monument:${selectedDistrict.id}`}
+                        destinationType="monument"
+                        destinationName={selectedDistrict.monumentName || selectedDistrict.name}
+                        districtId={selectedDistrict.id}
+                        districtName={selectedDistrict.name}
+                        categoryTag={classifyDistrictCategory(selectedDistrict)}
+                        compact
+                      />
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
+                      <Link
+                        to={`/trip-planner?district=${encodeURIComponent(selectedDistrict.id)}`}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#EADEC8] bg-[#FBF6E8] hover:border-[#C92332] font-semibold text-[#292522] transition-colors"
+                      >
+                        <Route className="w-3.5 h-3.5 text-[#C92332]" aria-hidden="true" />
+                        <span>Trip Planner</span>
+                      </Link>
+
+                      {selectedDistrictStory && (
+                        <Link
+                          to={`/stories/${selectedDistrictStory.slug}`}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#201C1B] text-[#F8C928] hover:bg-[#941D2A] hover:text-[#FFFFFF] font-semibold transition-colors"
+                        >
+                          <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Story Mode</span>
+                        </Link>
+                      )}
+
+                      {selectedDistrictEra && (
+                        <Link
+                          to={`/timeline?era=${encodeURIComponent(selectedDistrictEra.id)}`}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#EADEC8] bg-[#FFFFFF] hover:border-[#C92332] font-semibold text-[#941D2A] transition-colors"
+                        >
+                          <Calendar className="w-3.5 h-3.5 text-[#C92332]" aria-hidden="true" />
+                          <span>Historical Timeline</span>
+                        </Link>
+                      )}
+
+                      <Link
+                        to={`/culture?district=${encodeURIComponent(selectedDistrict.name)}`}
+                        className="editorial-link text-xs font-semibold text-[#941D2A] ml-auto"
+                      >
+                        {t('map.culturalArchive')} →
+                      </Link>
+                    </div>
                   </div>
                 </motion.div>
               );

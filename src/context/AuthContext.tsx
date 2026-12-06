@@ -17,7 +17,11 @@ export interface AuthAccount {
   email: string;
   role: AccountRole;
   bioIntro: string;
+  avatarUrl?: string;
+  homeDistrict?: string;
+  interests?: string[];
   preferredLanguage: SupportedLanguage;
+  profilePublic?: boolean;
   active: boolean;
   createdAt: string;
 }

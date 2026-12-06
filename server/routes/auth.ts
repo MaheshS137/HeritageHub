@@ -9,10 +9,17 @@ import {
   checkRateLimit,
   clearRateLimit,
   clearSessionCookie,
+  createRateLimitMiddleware,
+  getClientIp,
   hashSecret,
   isValidEmail,
+  logSecurityEvent,
+  needsPasswordRehash,
   normalizeEmail,
   normalizeSecurityAnswer,
+  rejectUnexpectedFields,
+  revokeAllUserSessions,
+  revokeCurrentSession,
   setSessionCookie,
   toSafeAccount,
   validatePasswordStrength,
@@ -29,9 +36,32 @@ export const SECURITY_QUESTIONS = [
 
 export const authRouter = express.Router();
 
-function getClientIp(req: express.Request): string {
-  return (req.headers['x-forwarded-for'] as string)?.split(',')[0]?.trim() || req.ip || 'unknown';
-}
+const registerRateLimit = createRateLimitMiddleware({
+  prefix: 'register',
+  maxAttempts: 10,
+  windowMs: 15 * 60 * 1000,
+  lockoutMs: 15 * 60 * 1000,
+  message: 'Too many registration attempts from this network. Please wait before trying again.',
+});
+
+const recoveryResetRateLimit = createRateLimitMiddleware({
+  prefix: 'rec-reset',
+  maxAttempts: 8,
+  windowMs: 15 * 60 * 1000,
+  lockoutMs: 15 * 60 * 1000,
+  message: 'Too many password reset attempts. Please try again later.',
+});
+
+const REGISTER_ALLOWED_FIELDS = [
+  'fullName',
+  'email',
+  'password',
+  'confirmPassword',
+  'securityQuestion',
+  'securityAnswer',
+  'bioIntro',
+  'preferredLanguage',
+] as const;
 
 function deterministicFallbackQuestion(email: string): string {
   const digest = crypto.createHash('sha256').update(email).digest();
@@ -67,18 +97,14 @@ function handleCreateAccount(
   const confirmPassword = String(body.confirmPassword || '');
   const securityQuestion = String(body.securityQuestion || '').trim();
   const securityAnswer = String(body.securityAnswer || '');
-  const bioIntro = String(body.bioIntro || '').trim();
+  const bioIntro = String(body.bioIntro || '').trim().slice(0, 600);
   const langRaw = String(body.preferredLanguage || 'en').trim().toLowerCase();
   const preferredLanguage: LanguageCode = langRaw === 'kn' || langRaw === 'hi' ? langRaw : 'en';
 
-  if (body.role && String(body.role).toUpperCase() !== enforcedRole) {
-    return { ok: false, status: 403, error: 'Role modification is not permitted.' };
+  if (fullName.length < 2 || fullName.length > 80) {
+    return { ok: false, status: 400, error: 'Please enter your full name (2 to 80 characters).' };
   }
-
-  if (fullName.length < 2) {
-    return { ok: false, status: 400, error: 'Please enter your full name (at least 2 characters).' };
-  }
-  if (!isValidEmail(email)) {
+  if (!isValidEmail(email) || email.length > 160) {
     return { ok: false, status: 400, error: 'Please provide a valid email address.' };
   }
   if (password !== confirmPassword) {
@@ -95,11 +121,11 @@ function handleCreateAccount(
       error: 'Please provide a short professional introduction (at least 15 characters).',
     };
   }
-  if (securityQuestion.length < 5) {
+  if (securityQuestion.length < 5 || securityQuestion.length > 200) {
     return { ok: false, status: 400, error: 'Please select or enter a valid security question.' };
   }
   const normalizedAns = normalizeSecurityAnswer(securityAnswer);
-  if (normalizedAns.length < 2) {
+  if (normalizedAns.length < 2 || normalizedAns.length > 160) {
     return { ok: false, status: 400, error: 'Please provide a valid security answer (at least 2 characters).' };
   }
 
@@ -115,8 +141,8 @@ function handleCreateAccount(
   const answerHash = hashSecret(normalizedAns);
 
   db.prepare(`
-    INSERT INTO accounts (id, full_name, email, password_hash, role, bio_intro, preferred_language, active, session_version, created_at, updated_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, 1, 1, ?, ?)
+    INSERT INTO accounts (id, full_name, email, password_hash, role, bio_intro, preferred_language, profile_public, active, session_version, created_at, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, 0, 1, 1, ?, ?)
   `).run(id, fullName, email, passwordHash, enforcedRole, bioIntro, preferredLanguage, now, now);
 
   db.prepare(`
@@ -128,7 +154,8 @@ function handleCreateAccount(
   return { ok: true, accountRow: created };
 }
 
-authRouter.post('/setup-admin', (req, res) => {
+authRouter.post('/setup-admin', registerRateLimit, (req: AuthenticatedRequest, res) => {
+  if (rejectUnexpectedFields(req, res, REGISTER_ALLOWED_FIELDS)) return;
   const db = getDb();
   const adminCount = (db.prepare("SELECT COUNT(*) AS count FROM accounts WHERE role = 'ADMIN'").get() as { count: number })
     .count;
@@ -146,13 +173,23 @@ authRouter.post('/setup-admin', (req, res) => {
   }
 
   setSessionCookie(res, result.accountRow);
+  logSecurityEvent({
+    eventType: 'INITIAL_ADMIN_CREATED',
+    actorId: result.accountRow.id,
+    actorRole: 'ADMIN',
+    ipAddress: getClientIp(req),
+    routePath: req.originalUrl,
+    outcome: 'ALLOWED',
+    detail: 'Initial administrator account bootstrapped',
+  });
   res.status(201).json({
     message: 'Initial administrator account created successfully.',
     user: toSafeAccount(result.accountRow),
   });
 });
 
-authRouter.post('/register/user', (req, res) => {
+authRouter.post('/register/user', registerRateLimit, (req: AuthenticatedRequest, res) => {
+  if (rejectUnexpectedFields(req, res, REGISTER_ALLOWED_FIELDS)) return;
   const result = handleCreateAccount(req.body || {}, 'USER', false);
   if (!result.ok) {
     res.status(result.status).json({ error: result.error });
@@ -165,7 +202,8 @@ authRouter.post('/register/user', (req, res) => {
   });
 });
 
-authRouter.post('/register/journalist', (req, res) => {
+authRouter.post('/register/journalist', registerRateLimit, (req: AuthenticatedRequest, res) => {
+  if (rejectUnexpectedFields(req, res, REGISTER_ALLOWED_FIELDS)) return;
   const result = handleCreateAccount(req.body || {}, 'JOURNALIST', true);
   if (!result.ok) {
     res.status(result.status).json({ error: result.error });
@@ -178,15 +216,40 @@ authRouter.post('/register/journalist', (req, res) => {
   });
 });
 
-authRouter.post('/login', (req, res) => {
+authRouter.post('/login', (req: AuthenticatedRequest, res) => {
+  if (rejectUnexpectedFields(req, res, ['email', 'password', 'expectedRole'])) return;
   const body = req.body || {};
   const email = normalizeEmail(String(body.email || ''));
   const password = String(body.password || '');
   const expectedRole = body.expectedRole ? String(body.expectedRole).toUpperCase() : null;
 
   const ip = getClientIp(req);
+  const ipRate = checkRateLimit(`login-ip:${ip}`, 25, 10 * 60 * 1000, 10 * 60 * 1000);
+  if (!ipRate.allowed) {
+    logSecurityEvent({
+      eventType: 'LOGIN_IP_RATE_LIMITED',
+      ipAddress: ip,
+      routePath: req.originalUrl,
+      outcome: 'LOCKED',
+      detail: 'IP login threshold exceeded',
+    });
+    res.setHeader('Retry-After', String(ipRate.retryAfterSec || 600));
+    res.status(429).json({
+      error: `Too many login attempts. Please wait ${Math.ceil((ipRate.retryAfterSec || 60) / 60)} minute(s) before trying again.`,
+    });
+    return;
+  }
+
   const rate = checkRateLimit(`login:${ip}:${email}`, 8, 10 * 60 * 1000, 10 * 60 * 1000);
   if (!rate.allowed) {
+    logSecurityEvent({
+      eventType: 'LOGIN_ACCOUNT_RATE_LIMITED',
+      ipAddress: ip,
+      routePath: req.originalUrl,
+      outcome: 'LOCKED',
+      detail: 'Repeated failed login attempts locked bucket',
+    });
+    res.setHeader('Retry-After', String(rate.retryAfterSec || 600));
     res.status(429).json({
       error: `Too many login attempts. Please wait ${Math.ceil((rate.retryAfterSec || 60) / 60)} minute(s) before trying again.`,
     });
@@ -202,37 +265,84 @@ authRouter.post('/login', (req, res) => {
   const row = db.prepare('SELECT * FROM accounts WHERE email = ?').get(email) as AccountRow | undefined;
 
   if (!row || !verifySecret(password, row.password_hash)) {
+    logSecurityEvent({
+      eventType: 'AUTH_LOGIN_FAILED',
+      actorId: row?.id || null,
+      ipAddress: ip,
+      routePath: req.originalUrl,
+      outcome: 'BLOCKED',
+      detail: 'Invalid credentials submitted',
+    });
     res.status(401).json({ error: 'Invalid email address or password.' });
     return;
   }
 
   if (row.active !== 1) {
-    res.status(403).json({ error: 'This account has been deactivated by an administrator.' });
+    res.status(403).json({ error: 'This account is currently inactive. Please contact an administrator.' });
     return;
   }
 
   if (expectedRole && ['USER', 'JOURNALIST', 'ADMIN'].includes(expectedRole) && row.role !== expectedRole) {
+    // Do not disclose the account's actual role on portal mismatch
     res.status(403).json({
-      error: `This login form is for ${expectedRole.toLowerCase()} accounts. Please select the ${row.role.toLowerCase()} login card.`,
+      error: 'This account is not authorised for the selected sign-in portal.',
     });
     return;
   }
 
+  // Transparently upgrade older bcrypt cost-10 hashes to cost-12 upon verified login
+  if (needsPasswordRehash(row.password_hash)) {
+    const upgradedHash = hashSecret(password);
+    db.prepare('UPDATE accounts SET password_hash = ?, updated_at = ? WHERE id = ?').run(
+      upgradedHash,
+      new Date().toISOString(),
+      row.id,
+    );
+  }
+
+  // Prevent session fixation by revoking any previous cookie session before issuing a fresh session
+  if (req.sessionId) {
+    revokeCurrentSession(req, res);
+  }
+
   clearRateLimit(`login:${ip}:${email}`);
   setSessionCookie(res, row);
+  logSecurityEvent({
+    eventType: 'AUTH_LOGIN_SUCCESS',
+    actorId: row.id,
+    actorRole: row.role,
+    ipAddress: ip,
+    routePath: req.originalUrl,
+    outcome: 'ALLOWED',
+    detail: 'Authenticated session issued',
+  });
   res.json({
     message: 'Signed in successfully.',
     user: toSafeAccount(row),
   });
 });
 
-authRouter.post('/logout', (_req, res) => {
-  clearSessionCookie(res);
+authRouter.post('/logout', (req: AuthenticatedRequest, res) => {
+  const actorId = req.user?.id || null;
+  const actorRole = req.user?.role || null;
+  revokeCurrentSession(req, res);
+  if (actorId) {
+    logSecurityEvent({
+      eventType: 'AUTH_LOGOUT',
+      actorId,
+      actorRole,
+      ipAddress: getClientIp(req),
+      routePath: req.originalUrl,
+      outcome: 'ALLOWED',
+      detail: 'Active session revoked server-side',
+    });
+  }
   res.json({ ok: true });
 });
 
-// STEP 2 -> 3: Request Security Question without leaking email existence
-authRouter.post('/recovery/question', (req, res) => {
+// Request Security Question without leaking email existence
+authRouter.post('/recovery/question', (req: AuthenticatedRequest, res) => {
+  if (rejectUnexpectedFields(req, res, ['email'])) return;
   const email = normalizeEmail(String(req.body?.email || ''));
   const ip = getClientIp(req);
   const rate = checkRateLimit(`rec-q:${ip}`, 15, 15 * 60 * 1000, 15 * 60 * 1000);
@@ -258,7 +368,6 @@ authRouter.post('/recovery/question', (req, res) => {
     )
     .get(email) as { question: string; active: number } | undefined;
 
-  // Never disclose via error message whether the email address exists
   const question = cred && cred.active === 1 ? cred.question : deterministicFallbackQuestion(email);
   res.json({
     ok: true,
@@ -267,8 +376,9 @@ authRouter.post('/recovery/question', (req, res) => {
   });
 });
 
-// STEP 4 -> 5: Verify Security Answer with rate limiting & lockout
-authRouter.post('/recovery/verify', (req, res) => {
+// Verify Security Answer with rate limiting & lockout
+authRouter.post('/recovery/verify', (req: AuthenticatedRequest, res) => {
+  if (rejectUnexpectedFields(req, res, ['email', 'answer'])) return;
   const email = normalizeEmail(String(req.body?.email || ''));
   const answer = normalizeSecurityAnswer(String(req.body?.answer || ''));
   const ip = getClientIp(req);
@@ -325,6 +435,14 @@ authRouter.post('/recovery/verify', (req, res) => {
         record.account_id,
       );
     }
+    logSecurityEvent({
+      eventType: 'RECOVERY_VERIFY_FAILED',
+      actorId: record?.account_id || null,
+      ipAddress: ip,
+      routePath: req.originalUrl,
+      outcome: 'BLOCKED',
+      detail: 'Security answer verification failed',
+    });
     res.status(401).json({ error: 'Verification failed. Please check your security answer and try again.' });
     return;
   }
@@ -352,8 +470,9 @@ authRouter.post('/recovery/verify', (req, res) => {
   });
 });
 
-// STEP 6 -> 7: Reset password and invalidate all existing sessions
-authRouter.post('/recovery/reset', (req, res) => {
+// Reset password and invalidate ALL existing sessions for that account
+authRouter.post('/recovery/reset', recoveryResetRateLimit, (req: AuthenticatedRequest, res) => {
+  if (rejectUnexpectedFields(req, res, ['resetToken', 'newPassword', 'confirmPassword'])) return;
   const resetToken = String(req.body?.resetToken || '');
   const newPassword = String(req.body?.newPassword || '');
   const confirmPassword = String(req.body?.confirmPassword || '');
@@ -392,8 +511,17 @@ authRouter.post('/recovery/reset', (req, res) => {
     row.account_id,
   );
   db.prepare('UPDATE password_reset_tokens SET used = 1 WHERE account_id = ?').run(row.account_id);
+  revokeAllUserSessions(row.account_id);
 
   clearSessionCookie(res);
+  logSecurityEvent({
+    eventType: 'PASSWORD_RESET_COMPLETED',
+    actorId: row.account_id,
+    ipAddress: getClientIp(req),
+    routePath: req.originalUrl,
+    outcome: 'ALLOWED',
+    detail: 'Password reset; all sessions invalidated',
+  });
   res.json({
     ok: true,
     message: 'Password reset successfully. All previous sessions have been invalidated. Please sign in with your new password.',

@@ -11,6 +11,7 @@ export function getDb(): DatabaseSync {
 
   fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
   fs.mkdirSync(path.resolve(process.cwd(), 'public/uploads'), { recursive: true });
+  fs.mkdirSync(path.resolve(process.cwd(), 'data/private-uploads'), { recursive: true });
 
   const db = new DatabaseSync(DB_PATH);
   db.exec(`
@@ -185,14 +186,465 @@ export function getDb(): DatabaseSync {
       key TEXT PRIMARY KEY,
       value TEXT NOT NULL
     );
+
+    CREATE TABLE IF NOT EXISTS community_posts (
+      id TEXT PRIMARY KEY,
+      author_id TEXT DEFAULT NULL,
+      author_name TEXT NOT NULL,
+      author_avatar TEXT DEFAULT '',
+      author_role TEXT NOT NULL DEFAULT 'USER',
+      author_district TEXT DEFAULT '',
+      author_bio TEXT DEFAULT '',
+      is_seeded INTEGER NOT NULL DEFAULT 0,
+      title TEXT DEFAULT '',
+      content TEXT NOT NULL,
+      district_id TEXT DEFAULT '',
+      district_name TEXT DEFAULT '',
+      category_slug TEXT DEFAULT 'general-heritage',
+      image_url TEXT DEFAULT '',
+      status TEXT NOT NULL DEFAULT 'ACTIVE' CHECK(status IN ('ACTIVE', 'REMOVED')),
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_community_posts_status_created
+      ON community_posts (status, created_at DESC);
+
+    CREATE TABLE IF NOT EXISTS community_likes (
+      post_id TEXT NOT NULL REFERENCES community_posts(id) ON DELETE CASCADE,
+      account_id TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+      created_at TEXT NOT NULL,
+      PRIMARY KEY (post_id, account_id)
+    );
+
+    CREATE TABLE IF NOT EXISTS community_comments (
+      id TEXT PRIMARY KEY,
+      post_id TEXT NOT NULL REFERENCES community_posts(id) ON DELETE CASCADE,
+      account_id TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+      author_name TEXT NOT NULL,
+      author_avatar TEXT DEFAULT '',
+      content TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_community_comments_post
+      ON community_comments (post_id, created_at ASC);
+
+    CREATE TABLE IF NOT EXISTS community_reports (
+      id TEXT PRIMARY KEY,
+      post_id TEXT NOT NULL REFERENCES community_posts(id) ON DELETE CASCADE,
+      reporter_id TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+      reason TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'OPEN' CHECK(status IN ('OPEN', 'DISMISSED', 'ACTIONED')),
+      admin_note TEXT DEFAULT '',
+      created_at TEXT NOT NULL,
+      resolved_at TEXT DEFAULT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS trip_itineraries (
+      id TEXT PRIMARY KEY,
+      account_id TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+      name TEXT NOT NULL,
+      start_location TEXT NOT NULL DEFAULT '',
+      start_date TEXT NOT NULL DEFAULT '',
+      total_days INTEGER NOT NULL DEFAULT 1,
+      notes TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_trip_itineraries_account
+      ON trip_itineraries (account_id, updated_at DESC);
+
+    CREATE TABLE IF NOT EXISTS trip_stops (
+      id TEXT PRIMARY KEY,
+      trip_id TEXT NOT NULL REFERENCES trip_itineraries(id) ON DELETE CASCADE,
+      day_number INTEGER NOT NULL DEFAULT 1,
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      destination_id TEXT NOT NULL,
+      destination_name TEXT NOT NULL,
+      district_id TEXT NOT NULL DEFAULT '',
+      district_name TEXT NOT NULL DEFAULT '',
+      category_label TEXT NOT NULL DEFAULT '',
+      lat REAL DEFAULT NULL,
+      lng REAL DEFAULT NULL,
+      image_url TEXT DEFAULT '',
+      notes TEXT NOT NULL DEFAULT '',
+      user_time_estimate TEXT NOT NULL DEFAULT ''
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_trip_stops_trip
+      ON trip_stops (trip_id, day_number ASC, sort_order ASC);
+
+    CREATE TABLE IF NOT EXISTS voices_submissions (
+      id TEXT PRIMARY KEY,
+      author_id TEXT DEFAULT NULL,
+      author_name TEXT NOT NULL,
+      author_avatar TEXT NOT NULL DEFAULT '',
+      is_seeded INTEGER NOT NULL DEFAULT 0,
+      title TEXT NOT NULL,
+      story TEXT NOT NULL,
+      district_id TEXT NOT NULL,
+      district_name TEXT NOT NULL,
+      category TEXT NOT NULL,
+      image_url TEXT NOT NULL DEFAULT '',
+      source_context TEXT NOT NULL DEFAULT 'Community-Submitted Oral & Local Heritage',
+      status TEXT NOT NULL DEFAULT 'PENDING_REVIEW' CHECK(status IN ('PENDING_REVIEW', 'APPROVED', 'REJECTED')),
+      admin_note TEXT NOT NULL DEFAULT '',
+      reviewed_by TEXT DEFAULT NULL,
+      reviewed_at TEXT DEFAULT NULL,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_voices_status_created
+      ON voices_submissions (status, created_at DESC);
+
+    CREATE TABLE IF NOT EXISTS voices_reports (
+      id TEXT PRIMARY KEY,
+      submission_id TEXT NOT NULL REFERENCES voices_submissions(id) ON DELETE CASCADE,
+      reporter_id TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+      reason TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'OPEN' CHECK(status IN ('OPEN', 'DISMISSED', 'ACTIONED')),
+      admin_note TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL,
+      resolved_at TEXT DEFAULT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS user_visited_places (
+      id TEXT PRIMARY KEY,
+      account_id TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+      destination_key TEXT NOT NULL,
+      destination_type TEXT NOT NULL CHECK(destination_type IN ('monument', 'district', 'culture', 'story')),
+      destination_name TEXT NOT NULL,
+      district_id TEXT NOT NULL,
+      district_name TEXT NOT NULL,
+      category_tag TEXT NOT NULL DEFAULT 'monument',
+      visited_date TEXT NOT NULL DEFAULT '',
+      personal_note TEXT NOT NULL DEFAULT '',
+      photo_url TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      UNIQUE(account_id, destination_key)
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_visited_places_account
+      ON user_visited_places (account_id, created_at DESC);
+
+    CREATE TABLE IF NOT EXISTS passport_profiles (
+      account_id TEXT PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+      is_public INTEGER NOT NULL DEFAULT 0,
+      tagline TEXT NOT NULL DEFAULT '',
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS user_sessions (
+      id TEXT PRIMARY KEY,
+      account_id TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+      expires_at INTEGER NOT NULL,
+      revoked INTEGER NOT NULL DEFAULT 0,
+      user_agent TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_user_sessions_account
+      ON user_sessions (account_id, revoked);
+
+    CREATE TABLE IF NOT EXISTS private_media_files (
+      filename TEXT PRIMARY KEY,
+      owner_id TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+      purpose TEXT NOT NULL DEFAULT 'passport',
+      mime_type TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_private_media_owner
+      ON private_media_files (owner_id);
+
+    CREATE TABLE IF NOT EXISTS security_audit_logs (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      event_type TEXT NOT NULL,
+      actor_id TEXT DEFAULT NULL,
+      actor_role TEXT DEFAULT NULL,
+      ip_address TEXT DEFAULT '',
+      route_path TEXT DEFAULT '',
+      outcome TEXT NOT NULL,
+      detail TEXT DEFAULT '',
+      created_at TEXT NOT NULL
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_security_audit_created
+      ON security_audit_logs (created_at DESC);
   `);
 
+  ensureAccountProfileColumns(db);
   seedInitialData(db);
+  seedCommunityStarterPosts(db);
+  seedVoicesStarterEntries(db);
   dbInstance = db;
   return db;
 }
 
-const ARCHIVE_SEED_VERSION = 'authentic-31-v2';
+const ARCHIVE_SEED_VERSION = 'authentic-31-v3';
+const COMMUNITY_SEED_VERSION = 'starter-v1';
+const VOICES_SEED_VERSION = 'voices-starter-v1';
+
+function ensureAccountProfileColumns(db: DatabaseSync): void {
+  const columns = db.prepare('PRAGMA table_info(accounts)').all() as Array<{ name: string }>;
+  const existing = new Set(columns.map((c) => c.name));
+  if (!existing.has('avatar_url')) {
+    db.exec("ALTER TABLE accounts ADD COLUMN avatar_url TEXT NOT NULL DEFAULT ''");
+  }
+  if (!existing.has('home_district')) {
+    db.exec("ALTER TABLE accounts ADD COLUMN home_district TEXT NOT NULL DEFAULT ''");
+  }
+  if (!existing.has('interests_json')) {
+    db.exec("ALTER TABLE accounts ADD COLUMN interests_json TEXT NOT NULL DEFAULT '[]'");
+  }
+  if (!existing.has('profile_public')) {
+    db.exec('ALTER TABLE accounts ADD COLUMN profile_public INTEGER NOT NULL DEFAULT 0');
+  }
+}
+
+function seedCommunityStarterPosts(db: DatabaseSync): void {
+  const versionRow = db
+    .prepare("SELECT value FROM schema_meta WHERE key = 'community_seed_version'")
+    .get() as { value?: string } | undefined;
+  if (versionRow?.value === COMMUNITY_SEED_VERSION) {
+    return;
+  }
+
+  const existingCount = (db.prepare('SELECT COUNT(*) AS count FROM community_posts').get() as { count: number }).count;
+  if (existingCount > 0) {
+    db.prepare('INSERT OR REPLACE INTO schema_meta (key, value) VALUES (?, ?)').run(
+      'community_seed_version',
+      COMMUNITY_SEED_VERSION,
+    );
+    return;
+  }
+
+  const starterPosts = [
+    {
+      id: 'seed-post-hampi-chariot',
+      author_id: 'seed-ananya-rao',
+      author_name: 'Ananya Rao',
+      author_avatar: '',
+      author_role: 'JOURNALIST',
+      author_district: 'Vijayanagara',
+      author_bio: 'Architectural history researcher documenting Deccan temple stonework and granite carvings across northern Karnataka.',
+      title: 'Morning light across the Vittala Temple Stone Chariot',
+      content:
+        'Arriving early along the Vittala bazaar colonnade lets you appreciate the finely carved granite wheels and Vijayanagara pavilion proportions before midday heat settles across the boulder landscape. Take a quiet moment to observe the musical pillars and the surrounding Tungabhadra valley.',
+      district_id: 'vijayanagara',
+      district_name: 'Vijayanagara',
+      category_slug: 'historical-monuments',
+      image_url: '/images/hero-hampi.jpg',
+      created_at: '2026-02-14T06:30:00.000Z',
+    },
+    {
+      id: 'seed-post-belur-star-plan',
+      author_id: 'seed-raghavendra-kulkarni',
+      author_name: 'Raghavendra Kulkarni',
+      author_avatar: '',
+      author_role: 'USER',
+      author_district: 'Hassan',
+      author_bio: 'Heritage traveller exploring Hoysala temple architecture, soapstone sculpture, and regional Malnad traditions.',
+      title: 'Soapstone bracket figures at Chennakeshava Temple, Belur',
+      content:
+        'Every time I walk the stellate platform at Belur, a different detail in the madanika bracket figures stands out—from classical dance postures to miniature jewelry carved into chloritic schist. Pairing Belur with Halebidu in a single slow day makes for an unforgettable Hassan circuit.',
+      district_id: 'hassan',
+      district_name: 'Hassan',
+      category_slug: 'temples-religious',
+      image_url: '/images/belur-hoysala.jpg',
+      created_at: '2026-02-18T10:15:00.000Z',
+    },
+    {
+      id: 'seed-post-karavali-yakshagana',
+      author_id: 'seed-meera-shetty',
+      author_name: 'Meera Shetty',
+      author_avatar: '',
+      author_role: 'USER',
+      author_district: 'Dakshina Kannada',
+      author_bio: 'Cultural archivist and coastal Karnataka native passionate about Yakshagana, Kambala, and Karavali folk arts.',
+      title: 'All-night Tenkuthittu Yakshagana bayalata in coastal Karnataka',
+      content:
+        'The rhythmic dialogue between the chende, maddale, and bhagavata singer transforms an open temple courtyard into a living epic stage. Watching the artists assemble their painted mukhavarnike and crowns backstage shows how much living craftsmanship goes into every performance.',
+      district_id: 'dakshina-kannada',
+      district_name: 'Dakshina Kannada',
+      category_slug: 'folk-dance-music',
+      image_url: '/images/yakshagana.jpg',
+      created_at: '2026-02-22T17:45:00.000Z',
+    },
+    {
+      id: 'seed-post-mysuru-dasara-craft',
+      author_id: 'seed-vikram-gowda',
+      author_name: 'Vikram Gowda',
+      author_avatar: '',
+      author_role: 'USER',
+      author_district: 'Mysuru',
+      author_bio: 'Curator of Old Mysore culinary traditions, silk weaving stories, and royal heritage walks.',
+      title: 'Evening illumination and artisan alleys around Mysuru Palace',
+      content:
+        'Beyond the Indo-Saracenic domes of Amba Vilas Palace, walking through the historic markets nearby introduces you to Mysore silk looms, traditional rosewood inlay work, and warm plates of Mysore Pak straight from heritage sweet shops.',
+      district_id: 'mysuru',
+      district_name: 'Mysuru',
+      category_slug: 'arts-handicrafts',
+      image_url: '/images/mysore-palace.jpg',
+      created_at: '2026-02-26T14:20:00.000Z',
+    },
+  ];
+
+  const insert = db.prepare(`
+    INSERT OR IGNORE INTO community_posts (
+      id, author_id, author_name, author_avatar, author_role, author_district, author_bio,
+      is_seeded, title, content, district_id, district_name, category_slug, image_url,
+      status, created_at, updated_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, 'ACTIVE', ?, ?)
+  `);
+
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    for (const p of starterPosts) {
+      insert.run(
+        p.id,
+        p.author_id,
+        p.author_name,
+        p.author_avatar,
+        p.author_role,
+        p.author_district,
+        p.author_bio,
+        p.title,
+        p.content,
+        p.district_id,
+        p.district_name,
+        p.category_slug,
+        p.image_url,
+        p.created_at,
+        p.created_at,
+      );
+    }
+    db.prepare('INSERT OR REPLACE INTO schema_meta (key, value) VALUES (?, ?)').run(
+      'community_seed_version',
+      COMMUNITY_SEED_VERSION,
+    );
+    db.exec('COMMIT');
+  } catch (err) {
+    db.exec('ROLLBACK');
+    throw err;
+  }
+}
+
+function seedVoicesStarterEntries(db: DatabaseSync): void {
+  const versionRow = db
+    .prepare("SELECT value FROM schema_meta WHERE key = 'voices_seed_version'")
+    .get() as { value?: string } | undefined;
+  if (versionRow?.value === VOICES_SEED_VERSION) {
+    return;
+  }
+
+  const existingCount = (
+    db.prepare('SELECT COUNT(*) AS count FROM voices_submissions').get() as { count: number }
+  ).count;
+  if (existingCount > 0) {
+    db.prepare('INSERT OR REPLACE INTO schema_meta (key, value) VALUES (?, ?)').run(
+      'voices_seed_version',
+      VOICES_SEED_VERSION,
+    );
+    return;
+  }
+
+  const starters = [
+    {
+      id: 'voice-seed-channapatna-artisan',
+      author_name: 'Shankarappa Gowda (Recorded by HeritageHub Contributors)',
+      title: 'Turning Ivory-Wood with Natural Lac in Channapatna',
+      story:
+        'In our family workshop off the old Bengaluru–Mysuru road, seasoned Aale Mara wood is shaped on a hand-guided lathe while beeswax, turmeric, kumkum, and indigo lac sticks melt gently from friction heat alone. Generations of artisans prefer plant dyes so children can safely hold every rattle and spinning top.',
+      district_id: 'ramanagara',
+      district_name: 'Ramanagara',
+      category: 'artisan-interview',
+      image_url: '/images/channapatna-toys.jpg',
+      source_context: 'Community-Submitted Oral & Local Heritage (Starter Archival Example)',
+      created_at: '2026-02-12T08:30:00.000Z',
+    },
+    {
+      id: 'voice-seed-jolada-rotti',
+      author_name: 'Savita Deshpande',
+      title: 'Hand-Patted Jolada Rotti & Ennegayi from North Karnataka Kitchens',
+      story:
+        'Every harvest morning in Dharwad and Vijayapura, warm jowar dough is patted briskly on a wooden plank without a rolling pin until thin enough to blister over an iron tawa. Served beside stuffed brinjal ennegayi, roasted peanut chutney powder, and fresh curd, the meal carries generations of rural agrarian wisdom.',
+      district_id: 'dharwad',
+      district_name: 'Dharwad',
+      category: 'traditional-recipe',
+      image_url: '/images/jolada-rotti.jpg',
+      source_context: 'Community-Submitted Oral & Local Heritage (Starter Archival Example)',
+      created_at: '2026-02-17T09:10:00.000Z',
+    },
+    {
+      id: 'voice-seed-sagara-chittara',
+      author_name: 'Lakshmi Naik',
+      title: 'Rice-Paste Chittara Wall Art of Malnad Weddings',
+      story:
+        'Women of the Deevaru community around Sagara paint intricate red-and-white geometric Chittara murals directly onto mud-plastered walls using ground rice paste, roasted rice charcoal, and red earth. Each motif—from wedding palanquins to forest birds—is passed down orally from mothers to daughters.',
+      district_id: 'shivamogga',
+      district_name: 'Shivamogga',
+      category: 'traditional-art',
+      image_url: '/images/sagara-chittara.jpg',
+      source_context: 'Community-Submitted Oral & Local Heritage (Starter Archival Example)',
+      created_at: '2026-02-21T11:45:00.000Z',
+    },
+    {
+      id: 'voice-seed-kodagu-kailpodh',
+      author_name: 'Bopanna Cariappa',
+      title: 'Kailpodh Harvest Songs & Rain-Washed Hills of Kodagu',
+      story:
+        'After paddy transplantation finishes under heavy monsoon skies in Kodagu, households clean agricultural tools and traditional heirloom implements to honor the transition from sowing to celebration. Elders gather in ancestral ainmanes to share oral family histories and folk songs over kadambuttu and pandi curry.',
+      district_id: 'kodagu',
+      district_name: 'Kodagu',
+      category: 'oral-history',
+      image_url: '/images/raja-seat-kodagu.jpg',
+      source_context: 'Community-Submitted Oral & Local Heritage (Starter Archival Example)',
+      created_at: '2026-02-25T15:00:00.000Z',
+    },
+  ];
+
+  const insert = db.prepare(`
+    INSERT OR IGNORE INTO voices_submissions (
+      id, author_id, author_name, author_avatar, is_seeded, title, story,
+      district_id, district_name, category, image_url, source_context,
+      status, admin_note, reviewed_by, reviewed_at, created_at, updated_at
+    ) VALUES (?, NULL, ?, '', 1, ?, ?, ?, ?, ?, ?, ?, 'APPROVED', 'Starter community archival entry', 'system', ?, ?, ?)
+  `);
+
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    for (const s of starters) {
+      insert.run(
+        s.id,
+        s.author_name,
+        s.title,
+        s.story,
+        s.district_id,
+        s.district_name,
+        s.category,
+        s.image_url,
+        s.source_context,
+        s.created_at,
+        s.created_at,
+        s.created_at,
+      );
+    }
+    db.prepare('INSERT OR REPLACE INTO schema_meta (key, value) VALUES (?, ?)').run(
+      'voices_seed_version',
+      VOICES_SEED_VERSION,
+    );
+    db.exec('COMMIT');
+  } catch (err) {
+    db.exec('ROLLBACK');
+    throw err;
+  }
+}
 
 function seedInitialData(db: DatabaseSync): void {
   const now = new Date().toISOString();

@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { OpeningExperience } from './OpeningExperience';
-import { PageTransition } from './motion/MotionPrimitives';
+import { PageTransition, ScrollProgressBar } from './motion/MotionPrimitives';
 
 interface LayoutProps {
   children: ReactNode;
@@ -25,6 +25,7 @@ export function Layout({ children }: LayoutProps) {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FFFDF7] text-[#292522]">
+      <ScrollProgressBar className="fixed top-0 left-0 right-0 z-[60] hh-no-print" />
       <OpeningExperience />
       <a
         href="#main-content"

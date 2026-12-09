@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import {
@@ -529,18 +529,40 @@ export function KarnatakaHeritageTree({
                     strokeLinecap="round"
                   />
 
-                  {/* Miniature Karnataka flag leaves perched near each branch tip */}
+                  {/* Miniature Karnataka flag leaves perched near each branch tip with gentle organic breeze sway */}
                   <g
                     transform={`translate(${slot.x + (slot.side === 'left' ? 76 : slot.side === 'right' ? -96 : 62)}, ${slot.y - 26}) rotate(${slot.side === 'left' ? -14 : 14})`}
                   >
-                    <rect x="0" y="0" width="18" height="5" rx="0.9" fill="#F8C928" />
-                    <rect x="0" y="5" width="18" height="5" rx="0.9" fill="#C92332" />
+                    <g
+                      data-canopy-leaf={`tip-a-${idx}`}
+                      className="hh-canopy-leaf-sway"
+                      style={
+                        {
+                          '--hh-leaf-dur': `${4.2 + (idx % 4) * 0.6}s`,
+                          '--hh-leaf-delay': `${-(idx * 0.7)}s`,
+                        } as CSSProperties
+                      }
+                    >
+                      <rect x="0" y="0" width="18" height="5" rx="0.9" fill="#F8C928" />
+                      <rect x="0" y="5" width="18" height="5" rx="0.9" fill="#C92332" />
+                    </g>
                   </g>
                   <g
                     transform={`translate(${slot.x + (slot.side === 'left' ? 58 : slot.side === 'right' ? -78 : -80)}, ${slot.y + 18}) rotate(${slot.side === 'left' ? 16 : -16})`}
                   >
-                    <rect x="0" y="0" width="14" height="4" rx="0.7" fill="#F8C928" />
-                    <rect x="0" y="4" width="14" height="4" rx="0.7" fill="#C92332" />
+                    <g
+                      data-canopy-leaf={`tip-b-${idx}`}
+                      className="hh-canopy-leaf-sway"
+                      style={
+                        {
+                          '--hh-leaf-dur': `${4.8 + (idx % 3) * 0.7}s`,
+                          '--hh-leaf-delay': `${-(idx * 0.95 + 0.4)}s`,
+                        } as CSSProperties
+                      }
+                    >
+                      <rect x="0" y="0" width="14" height="4" rx="0.7" fill="#F8C928" />
+                      <rect x="0" y="4" width="14" height="4" rx="0.7" fill="#C92332" />
+                    </g>
                   </g>
                 </g>
               );
@@ -822,10 +844,10 @@ export function KarnatakaHeritageTree({
           >
             <motion.div
               key="tree-modal-panel"
-              initial={{ opacity: 0, y: 28, scale: 0.97 }}
+              initial={{ opacity: 0, y: 20, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 20, scale: 0.97 }}
-              transition={{ duration: 0.24 }}
+              exit={{ opacity: 0, y: 14, scale: 0.98 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
               className="w-full sm:max-w-3xl max-h-[88vh] bg-[#FFFDF7] border border-[#EADEC8] rounded-t-2xl sm:rounded-2xl shadow-[0_24px_60px_rgba(32,28,27,0.38)] flex flex-col overflow-hidden"
             >

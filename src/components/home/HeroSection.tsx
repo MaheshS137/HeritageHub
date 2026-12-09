@@ -200,24 +200,35 @@ export function HeroSection() {
             >
               <Link
                 to="/culture"
-                className="hh-btn-interactive inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[46px] text-sm font-semibold text-[#FFFFFF] bg-[#C92332] hover:bg-[#941D2A] rounded-md whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8C928]"
+                className="group hh-btn-interactive inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[46px] text-sm font-semibold text-[#FFFFFF] bg-[#C92332] hover:bg-[#941D2A] rounded-md whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8C928]"
               >
                 <span>{t('hero.exploreHeritage')}</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowRight
+                  className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
               </Link>
 
               <a
                 href="#karnataka-interactive-map"
-                className="hh-btn-interactive inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[46px] text-sm font-semibold text-[#201C1B] bg-[#F8C928] hover:bg-[#eab915] rounded-md whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFFFFF]"
+                className="group hh-btn-interactive inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[46px] text-sm font-semibold text-[#201C1B] bg-[#F8C928] hover:bg-[#eab915] rounded-md whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFFFFF]"
               >
-                <Compass className="w-4 h-4" aria-hidden="true" />
+                <Compass
+                  className="w-4 h-4 transition-transform duration-300 group-hover:rotate-45"
+                  aria-hidden="true"
+                />
                 <span>{t('hero.discoverDistricts')}</span>
               </a>
             </motion.div>
           </div>
 
           {/* Right Editorial Slide Plate & Controls */}
-          <div className="lg:col-span-4 lg:justify-self-end w-full lg:max-w-sm">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.28, ease: HERITAGE_EASE }}
+            className="lg:col-span-4 lg:justify-self-end w-full lg:max-w-sm"
+          >
             <div className="border border-[#FFFDF7]/20 bg-[#201C1B]/78 backdrop-blur-md rounded-xl p-4 sm:p-5 text-[#FFFDF7]">
               <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#FFFDF7]/15">
                 <span className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#F8C928] tabular-nums">
@@ -225,32 +236,34 @@ export function HeroSection() {
                   {String(HERO_SLIDES.length).padStart(2, '0')}
                 </span>
                 <div className="inline-flex items-center gap-1.5">
-                  <button
+                  <motion.button
                     type="button"
+                    whileTap={{ scale: 0.92 }}
                     onClick={handlePrev}
                     aria-label="Previous featured monument slide"
                     className="w-8 h-8 rounded-md border border-[#FFFDF7]/20 hover:border-[#F8C928] hover:text-[#F8C928] inline-flex items-center justify-center transition-colors cursor-pointer"
                   >
                     <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-                  </button>
-                  <button
+                  </motion.button>
+                  <motion.button
                     type="button"
+                    whileTap={{ scale: 0.92 }}
                     onClick={handleNext}
                     aria-label="Next featured monument slide"
                     className="w-8 h-8 rounded-md border border-[#FFFDF7]/20 hover:border-[#F8C928] hover:text-[#F8C928] inline-flex items-center justify-center transition-colors cursor-pointer"
                   >
                     <ChevronRight className="w-4 h-4" aria-hidden="true" />
-                  </button>
+                  </motion.button>
                 </div>
               </div>
 
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeSlide.id}
-                  initial={{ opacity: 0, y: 6 }}
+                  initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.28, ease: HERITAGE_EASE }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.3, ease: HERITAGE_EASE }}
                   className="pt-3 space-y-1.5"
                 >
                   <p className="text-xs font-medium text-[#FFFDF7]/75">
@@ -285,19 +298,26 @@ export function HeroSection() {
                       aria-selected={active}
                       aria-label={`Show ${slide.landmark}`}
                       onClick={() => setActiveIndex(idx)}
-                      className={`py-1.5 rounded-sm text-[11px] font-semibold tabular-nums transition-colors cursor-pointer border ${
+                      className={`relative overflow-hidden py-1.5 rounded-sm text-[11px] font-semibold tabular-nums transition-colors cursor-pointer border ${
                         active
                           ? 'bg-[#F8C928] text-[#201C1B] border-[#F8C928]'
                           : 'bg-[#FFFDF7]/5 text-[#FFFDF7]/75 border-[#FFFDF7]/15 hover:border-[#F8C928]/60 hover:text-[#FFFFFF]'
                       }`}
                     >
-                      0{idx + 1}
+                      <span className="relative z-10">0{idx + 1}</span>
+                      {active && !isPaused && !prefersReduced && (
+                        <span
+                          key={`prog-${activeIndex}`}
+                          aria-hidden="true"
+                          className="hh-hero-slide-progress absolute bottom-0 left-0 right-0 h-[2px] bg-[#941D2A]"
+                        />
+                      )}
                     </button>
                   );
                 })}
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
 

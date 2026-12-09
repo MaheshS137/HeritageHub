@@ -5,7 +5,13 @@ import { HeritageImage } from '../HeritageImage';
 import { PhotoCredit } from '../PhotoCredit';
 import { SectionHeader } from '../SectionHeader';
 import { useI18n } from '../../i18n/I18nContext';
-import { RevealBlock, RevealSection, StaggerGrid, StaggerItem } from '../motion/MotionPrimitives';
+import {
+  GsapParallaxFrame,
+  RevealBlock,
+  RevealSection,
+  StaggerGrid,
+  StaggerItem,
+} from '../motion/MotionPrimitives';
 
 export function FeaturedDestinations() {
   const { t } = useI18n();
@@ -34,12 +40,17 @@ export function FeaturedDestinations() {
               to={`/destinations/${leadDestination.slug}`}
               className="group grid grid-cols-1 lg:grid-cols-12 items-stretch bg-[#FFFDF7] border border-[#EADEC8] hover:border-[#C92332] rounded-xl overflow-hidden shadow-[0_6px_22px_rgba(32,28,27,0.05)] hover:shadow-[0_14px_32px_rgba(148,29,42,0.11)] hover:-translate-y-0.5 transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C92332]"
             >
-              <HeritageImage
-                src={leadDestination.image}
-                alt={leadDestination.altText}
-                zoomOnHover
-                containerClassName="lg:col-span-7 aspect-[16/9] lg:aspect-auto lg:min-h-[430px] w-full"
-              />
+              <GsapParallaxFrame
+                yPercent={6}
+                className="lg:col-span-7 aspect-[16/9] lg:aspect-auto lg:min-h-[430px] w-full"
+              >
+                <HeritageImage
+                  src={leadDestination.image}
+                  alt={leadDestination.altText}
+                  zoomOnHover
+                  containerClassName="w-full h-full min-h-[240px] lg:min-h-[430px]"
+                />
+              </GsapParallaxFrame>
 
               <div className="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between gap-6">
                 <div>

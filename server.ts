@@ -28,6 +28,7 @@ import {
   mapRecordRow,
   publicRouter,
 } from './server/routes/public.ts';
+import { narrationRouter } from './server/routes/narration.ts';
 
 const SENSITIVE_PATH_PATTERN =
   /(?:^|\/)(?:\.env(?:\..*)?|\.git(?:\/|$)|\.session_secret|heritagehub\.db(?:-[a-z]+|\.backup-[^/]*)?|private-uploads(?:\/|$)|backup-pre-completion(?:\/|$)|server(?:\/|$)|heritagehub-springboot(?:\/|$))|\.(?:db|db-wal|db-shm|sqlite|sqlite3|sql|bak|pem|key|env)$/i;
@@ -103,6 +104,7 @@ async function startServer() {
   app.use('/api/user', userRouter);
   app.use('/api/journalist', journalistRouter);
   app.use('/api/admin', adminRouter);
+  app.use('/api/heritage/narration', narrationRouter);
   app.use('/api/heritage', publicRouter);
   app.use('/api/community', communityRouter);
   app.use('/api/trips', tripsRouter);

@@ -19,7 +19,7 @@ import { GlobalSearchModal } from './GlobalSearchModal';
 import { useI18n, type SupportedLanguage } from '../i18n/I18nContext';
 import { useAuth } from '../context/AuthContext';
 import { getDashboardPathForRole } from './auth/ProtectedRoute';
-import { HERITAGE_EASE, ScrollProgressBar } from './motion/MotionPrimitives';
+import { HERITAGE_EASE } from './motion/MotionPrimitives';
 
 const LANG_OPTIONS: Array<{ code: SupportedLanguage; label: string; aria: string }> = [
   { code: 'en', label: 'EN', aria: 'English' },
@@ -472,7 +472,6 @@ export function Navbar() {
             </motion.div>
           )}
         </AnimatePresence>
-        <ScrollProgressBar />
       </header>
 
       <GlobalSearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />

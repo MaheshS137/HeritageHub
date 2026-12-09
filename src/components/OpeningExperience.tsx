@@ -63,12 +63,12 @@ export function OpeningExperience() {
     return () => window.removeEventListener(REPLAY_INTRO_EVENT, handleReplay);
   }, []);
 
-  // Auto-dismiss after ~4.6 seconds and support Escape key skip
+  // Auto-dismiss after ~3.9 seconds and support Escape key skip
   useEffect(() => {
     if (!visible) return;
     const timer = window.setTimeout(() => {
       dismiss();
-    }, 4600);
+    }, 3900);
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -92,14 +92,18 @@ export function OpeningExperience() {
           aria-label="HeritageHub Karnataka opening experience"
           initial={{ opacity: 1 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] } }}
+          exit={{
+            opacity: 0,
+            scale: 1.015,
+            transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
+          }}
           className="fixed inset-0 z-[120] flex flex-col items-center justify-center overflow-hidden bg-[#181311] text-[#FFFDF7] select-none"
         >
           {/* Subtle warm radial glow behind the Karnataka silhouette */}
           <motion.div
             initial={{ opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 0.9, scale: 1.05 }}
-            transition={{ duration: 1.8, ease: 'easeOut' }}
+            animate={{ opacity: 0.92, scale: 1.06 }}
+            transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
             className="pointer-events-none absolute w-[540px] h-[540px] rounded-full"
             style={{
               background:
@@ -108,14 +112,16 @@ export function OpeningExperience() {
           />
 
           {/* Top-right Skip Intro button (always immediately accessible) */}
-          <button
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
             onClick={dismiss}
             className="absolute top-5 right-5 z-20 inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold tracking-wider uppercase text-[#FFFDF7]/90 bg-[#29211E]/90 hover:bg-[#C92332] border border-[#F8C928]/40 rounded-md transition-colors cursor-pointer"
           >
             <span>Skip Intro</span>
             <X className="w-3.5 h-3.5" aria-hidden="true" />
-          </button>
+          </motion.button>
 
           {/* Falling miniature Karnataka yellow-and-red flag leaves */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -125,12 +131,12 @@ export function OpeningExperience() {
                 initial={{ opacity: 0, y: -30, x: 0, rotate: leaf.rot }}
                 animate={{
                   opacity: [0, 0.95, 0.95, 0],
-                  y: ['14vh', '82vh'],
+                  y: ['14vh', '84vh'],
                   x: [0, leaf.id % 2 === 0 ? 22 : -22, leaf.id % 2 === 0 ? -12 : 12],
                   rotate: [leaf.rot, leaf.rot + 26, leaf.rot - 14],
                 }}
                 transition={{
-                  delay: leaf.delay,
+                  delay: Math.max(0.95, leaf.delay - 0.35),
                   duration: leaf.dur,
                   ease: 'easeInOut',
                 }}
@@ -165,9 +171,9 @@ export function OpeningExperience() {
                     width="170"
                     height="130"
                     fill="#F8C928"
-                    initial={{ opacity: 0, y: -24 }}
+                    initial={{ opacity: 0, y: -22 }}
                     animate={{ opacity: 0.92, y: 0 }}
-                    transition={{ delay: 0.85, duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ delay: 0.65, duration: 0.68, ease: [0.16, 1, 0.3, 1] }}
                   />
                   <motion.rect
                     x="40"
@@ -175,9 +181,9 @@ export function OpeningExperience() {
                     width="170"
                     height="130"
                     fill="#C92332"
-                    initial={{ opacity: 0, y: 24 }}
+                    initial={{ opacity: 0, y: 22 }}
                     animate={{ opacity: 0.94, y: 0 }}
-                    transition={{ delay: 0.95, duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ delay: 0.74, duration: 0.68, ease: [0.16, 1, 0.3, 1] }}
                   />
                 </g>
 
@@ -188,9 +194,9 @@ export function OpeningExperience() {
                   stroke="#F8C928"
                   strokeWidth="2.6"
                   strokeLinejoin="round"
-                  initial={{ pathLength: 0, opacity: 0.3 }}
+                  initial={{ pathLength: 0, opacity: 0.35 }}
                   animate={{ pathLength: 1, opacity: 1 }}
-                  transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.88, ease: [0.22, 1, 0.36, 1] }}
                 />
 
                 {/* Stage 3: Ancient Heritage Tree Trunk & Branches growing from the center */}
@@ -202,7 +208,7 @@ export function OpeningExperience() {
                   strokeLinecap="round"
                   initial={{ pathLength: 0 }}
                   animate={{ pathLength: 1 }}
-                  transition={{ delay: 1.25, duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ delay: 1.0, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
                 />
                 <motion.path
                   d="M118 164 C102 152 90 136 82 118 M118 156 C136 144 148 130 156 112 M118 136 C106 118 100 100 104 82 M118 136 C132 118 138 100 134 82"
@@ -212,16 +218,16 @@ export function OpeningExperience() {
                   strokeLinecap="round"
                   initial={{ pathLength: 0 }}
                   animate={{ pathLength: 1 }}
-                  transition={{ delay: 1.55, duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ delay: 1.28, duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
                 />
 
                 {/* Glowing canopy blossom nodes */}
                 {[
-                  { cx: 82, cy: 116, delay: 1.9 },
-                  { cx: 104, cy: 80, delay: 2.0 },
-                  { cx: 134, cy: 80, delay: 2.05 },
-                  { cx: 156, cy: 110, delay: 2.1 },
-                  { cx: 118, cy: 68, delay: 2.15 },
+                  { cx: 82, cy: 116, delay: 1.55 },
+                  { cx: 104, cy: 80, delay: 1.63 },
+                  { cx: 134, cy: 80, delay: 1.69 },
+                  { cx: 156, cy: 110, delay: 1.75 },
+                  { cx: 118, cy: 68, delay: 1.81 },
                 ].map((node, i) => (
                   <motion.circle
                     key={i}
@@ -233,7 +239,7 @@ export function OpeningExperience() {
                     strokeWidth="1.5"
                     initial={{ scale: 0, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
-                    transition={{ delay: node.delay, duration: 0.35 }}
+                    transition={{ delay: node.delay, duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
                   />
                 ))}
               </svg>
@@ -243,10 +249,15 @@ export function OpeningExperience() {
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 2.25, duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ delay: 1.85, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
               className="mt-4"
             >
-              <div className="mx-auto w-24 h-[3px] rounded-full bg-gradient-to-r from-[#F8C928] via-[#FFFDF7] to-[#C92332] mb-4" />
+              <motion.div
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ delay: 1.9, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                className="mx-auto w-24 h-[3px] rounded-full bg-gradient-to-r from-[#F8C928] via-[#FFFDF7] to-[#C92332] mb-4 origin-center"
+              />
               <h1 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-[#FFFDF7]">
                 HeritageHub
               </h1>

@@ -6,6 +6,102 @@ const DB_PATH = path.resolve(process.cwd(), process.env.HERITAGEHUB_DB_PATH || '
 
 let dbInstance: DatabaseSync | null = null;
 
+function removeWalSidecars(dbPath: string): void {
+  for (const suffix of ['-wal', '-shm']) {
+    const sidecar = `${dbPath}${suffix}`;
+    try {
+      if (fs.existsSync(sidecar)) fs.unlinkSync(sidecar);
+    } catch {
+      // Ignore cleanup errors for stale sidecar files
+    }
+  }
+}
+
+function recoverCorruptDatabase(dbPath: string): void {
+  const dir = path.dirname(dbPath);
+  const baseName = path.basename(dbPath);
+  const stamp = Date.now();
+
+  try {
+    if (fs.existsSync(dbPath)) {
+      fs.renameSync(dbPath, path.join(dir, `${baseName}.corrupt-${stamp}`));
+    }
+  } catch {
+    try {
+      fs.unlinkSync(dbPath);
+    } catch {
+      // Ignore unlink failure
+    }
+  }
+  removeWalSidecars(dbPath);
+
+  // Restore from the newest valid backup if one exists
+  try {
+    const backups = fs
+      .readdirSync(dir)
+      .filter((name) => name.startsWith(`${baseName}.backup-`))
+      .sort()
+      .reverse();
+
+    for (const backup of backups) {
+      const candidatePath = path.join(dir, backup);
+      let checkDb: DatabaseSync | null = null;
+      try {
+        checkDb = new DatabaseSync(candidatePath, { readOnly: true });
+        const result = checkDb.prepare('PRAGMA quick_check').get() as { quick_check?: string } | undefined;
+        checkDb.close();
+        checkDb = null;
+        if (result?.quick_check === 'ok') {
+          fs.copyFileSync(candidatePath, dbPath);
+          return;
+        }
+      } catch {
+        if (checkDb) {
+          try {
+            checkDb.close();
+          } catch {
+            // Ignore close error
+          }
+        }
+      }
+    }
+  } catch {
+    // Fall back to fresh DB creation & automatic seeding
+  }
+}
+
+function openHealthyDb(dbPath: string): DatabaseSync {
+  const tryOpen = (): DatabaseSync => {
+    const candidate = new DatabaseSync(dbPath);
+    try {
+      candidate.exec('PRAGMA journal_mode = DELETE; PRAGMA synchronous = NORMAL; PRAGMA foreign_keys = ON;');
+      const check = candidate.prepare('PRAGMA quick_check').get() as { quick_check?: string } | undefined;
+      if (check?.quick_check !== 'ok') {
+        throw new Error(`SQLite integrity check failed: ${check?.quick_check || 'unknown'}`);
+      }
+      return candidate;
+    } catch (err) {
+      try {
+        candidate.close();
+      } catch {
+        // Ignore close error on malformed DB
+      }
+      throw err;
+    }
+  };
+
+  try {
+    return tryOpen();
+  } catch (err) {
+    console.warn(
+      'HeritageHub SQLite database check failed; recovering from backup or re-seeding:',
+      err instanceof Error ? err.message : String(err),
+    );
+    recoverCorruptDatabase(dbPath);
+    return tryOpen();
+  }
+}
+
 export function getDb(): DatabaseSync {
   if (dbInstance) return dbInstance;
 
@@ -13,9 +109,9 @@ export function getDb(): DatabaseSync {
   fs.mkdirSync(path.resolve(process.cwd(), 'public/uploads'), { recursive: true });
   fs.mkdirSync(path.resolve(process.cwd(), 'data/private-uploads'), { recursive: true });
 
-  const db = new DatabaseSync(DB_PATH);
+  const db = openHealthyDb(DB_PATH);
   db.exec(`
-    PRAGMA journal_mode = WAL;
+    PRAGMA journal_mode = DELETE;
     PRAGMA foreign_keys = ON;
 
     CREATE TABLE IF NOT EXISTS accounts (

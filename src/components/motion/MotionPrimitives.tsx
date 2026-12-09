@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import {
   motion,
   useReducedMotion,
@@ -7,8 +7,21 @@ import {
   useTransform,
   type HTMLMotionProps,
 } from 'motion/react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 export const HERITAGE_EASE = [0.16, 1, 0.3, 1] as const;
+
+export const HERITAGE_SPRING = {
+  type: 'spring' as const,
+  stiffness: 380,
+  damping: 30,
+  mass: 0.85,
+};
 
 export const HERITAGE_VIEWPORT = {
   once: true,
@@ -28,10 +41,10 @@ export function RevealSection({
 }: RevealSectionProps) {
   return (
     <motion.section
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={HERITAGE_VIEWPORT}
-      transition={{ duration: 0.44, delay, ease: HERITAGE_EASE }}
+      transition={{ duration: 0.48, delay, ease: HERITAGE_EASE }}
       className={className}
       {...rest}
     >
@@ -53,10 +66,10 @@ export function RevealBlock({
 }: RevealBlockProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
+      initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={HERITAGE_VIEWPORT}
-      transition={{ duration: 0.4, delay, ease: HERITAGE_EASE }}
+      transition={{ duration: 0.44, delay, ease: HERITAGE_EASE }}
       className={className}
       {...rest}
     >
@@ -74,7 +87,7 @@ interface StaggerGridProps {
 export function StaggerGrid({
   children,
   className = '',
-  staggerDelay = 0.055,
+  staggerDelay = 0.06,
 }: StaggerGridProps) {
   return (
     <motion.div
@@ -106,11 +119,11 @@ export function StaggerItem({ children, className = '' }: StaggerItemProps) {
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 14 },
+        hidden: { opacity: 0, y: 16 },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.38, ease: HERITAGE_EASE },
+          transition: { duration: 0.42, ease: HERITAGE_EASE },
         },
       }}
       className={className}
@@ -131,7 +144,7 @@ export function PageTransition({ routeKey, children }: PageTransitionProps) {
       key={routeKey}
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.32, ease: HERITAGE_EASE }}
+      transition={{ duration: 0.34, ease: HERITAGE_EASE }}
     >
       {children}
     </motion.div>
@@ -185,6 +198,62 @@ export function ParallaxFrame({
       >
         {children}
       </motion.div>
+    </div>
+  );
+}
+
+interface GsapParallaxFrameProps {
+  children: ReactNode;
+  className?: string;
+  yPercent?: number;
+}
+
+/**
+ * GSAP ScrollTrigger-powered subtle editorial parallax container.
+ * Uses GPU transforms only and cleanly reverts on unmount or reduced motion.
+ */
+export function GsapParallaxFrame({
+  children,
+  className = '',
+  yPercent = 8,
+}: GsapParallaxFrameProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const mediaRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    const media = mediaRef.current;
+    if (!container || !media) return;
+
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.fromTo(
+        media,
+        { yPercent: -yPercent, scale: 1.08 },
+        {
+          yPercent,
+          scale: 1.08,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: container,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.65,
+          },
+        },
+      );
+    });
+
+    return () => {
+      mm.revert();
+    };
+  }, [yPercent]);
+
+  return (
+    <div ref={containerRef} className={`relative overflow-hidden ${className}`}>
+      <div ref={mediaRef} className="w-full h-full will-change-transform">
+        {children}
+      </div>
     </div>
   );
 }

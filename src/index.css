@@ -502,6 +502,61 @@
   animation-play-state: paused !important;
 }
 
+/* Subtle organic breeze sway for Heritage Tree canopy Karnataka flag leaves */
+@keyframes hhCanopyLeafSway {
+  0%, 100% {
+    transform: rotate(-3.5deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(4.2deg) translate3d(1.5px, -1.2px, 0);
+  }
+}
+
+.hh-canopy-leaf-sway {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: hhCanopyLeafSway var(--hh-leaf-dur, 4.6s) ease-in-out var(--hh-leaf-delay, 0s) infinite;
+}
+
+.hh-flags-paused .hh-canopy-leaf-sway {
+  animation-play-state: paused !important;
+}
+
+/* Story Mode active narration equalizer bars */
+@keyframes hhAudioBar {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.hh-audio-wave-bar {
+  display: inline-block;
+  width: 2.5px;
+  height: 11px;
+  border-radius: 9999px;
+  background-color: currentColor;
+  transform-origin: bottom center;
+  animation: hhAudioBar 0.85s ease-in-out infinite;
+}
+
+/* Hero active slide progress rail */
+@keyframes hhHeroSlideProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hh-hero-slide-progress {
+  transform-origin: left center;
+  animation: hhHeroSlideProgress 6.5s linear forwards;
+}
+
 /* Trip Planner Printable Itinerary Sheet */
 @media print {
   header,
